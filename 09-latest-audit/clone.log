@@ -1,0 +1,5 @@
+stage source clone BEFORE compiler entry
+
+thread 'main' (2063056) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+returncode=-6 (expected SIGABRT)

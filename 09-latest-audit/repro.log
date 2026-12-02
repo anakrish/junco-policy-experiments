@@ -1,0 +1,186 @@
+
+### cache_ab ab
+replay: per-decision ns through Validator (cursor cache ON vs OFF)
+-- working set = 1 binding key (fits the 16-slot cache) --
+  n=   500 cache_on=     531.6ns cache_off=      4082.0ns ratio=      7.7x denials=0/0
+  n=  2000 cache_on=     523.1ns cache_off=     16342.1ns ratio=     31.2x denials=0/0
+  n=  8000 cache_on=     517.9ns cache_off=     72840.4ns ratio=    140.6x denials=0/0
+  n= 32000 cache_on=     498.2ns cache_off=    257655.1ns ratio=    517.2x denials=0/0
+-- working set = 20 binding keys (exceeds the 16-slot cache) --
+  n=   500 cache_on=    3960.0ns cache_off=      3631.0ns ratio=      0.9x denials=0/0
+  n=  2000 cache_on=   13219.7ns cache_off=     13255.8ns ratio=      1.0x denials=0/0
+  n=  8000 cache_on=   50599.7ns cache_off=     51254.2ns ratio=      1.0x denials=0/0
+  n= 32000 cache_on=  203937.8ns cache_off=    201010.7ns ratio=      1.0x denials=0/0
+
+### count 4000
+  fits cache (1 binding key)         events_scanned/decision: early=     1.0 late=      1.0 history_len=4000
+  fits cache (15 binding keys)       events_scanned/decision: early=    14.9 late=     15.0 history_len=4000
+  thrashes cache (17 binding keys)   events_scanned/decision: early=   499.5 late=   3499.5 history_len=4000
+  thrashes cache (32 binding keys)   events_scanned/decision: early=   499.5 late=   3499.5 history_len=4000
+  cursor cache disabled              events_scanned/decision: early=   499.5 late=   3499.5 history_len=4000
+
+### cache_ab witness 32000
+frozen history len=32000: distance of the satisfying Read from the endpoint
+  keys=  1 gap_from_end=     0      480.9 ns/decision denials=40
+  keys=  1 gap_from_end=    16      482.6 ns/decision denials=40
+  keys=  1 gap_from_end=   256      475.6 ns/decision denials=40
+  keys=  1 gap_from_end=  8000     2900.4 ns/decision denials=40
+  keys=  1 gap_from_end= 31998    11162.1 ns/decision denials=40
+  keys= 17 gap_from_end=     0      484.5 ns/decision denials=680
+  keys= 17 gap_from_end=    16      685.9 ns/decision denials=680
+  keys= 17 gap_from_end=   256     3640.5 ns/decision denials=680
+  keys= 17 gap_from_end=  8000   100653.5 ns/decision denials=680
+  keys= 17 gap_from_end= 31982   404355.8 ns/decision denials=680
+
+### trace fanout
+absence scan: cost = rules x history length once cursors thrash
+  rules=   1 len=  20000 keys= 20 compile=     0.1ms     257672.1 ns/decision denials=0/400
+  rules=   4 len=  20000 keys= 20 compile=     0.2ms    1025097.4 ns/decision denials=0/400
+  rules=  16 len=  20000 keys= 20 compile=     0.4ms    4000082.5 ns/decision denials=0/400
+  rules=  64 len=  20000 keys= 20 compile=     1.8ms   16303112.9 ns/decision denials=0/400
+  rules=  16 len=   2000 keys= 20 compile=     0.3ms     410059.1 ns/decision denials=0/400
+  rules=  16 len=  20000 keys= 20 compile=     0.3ms    4144242.6 ns/decision denials=0/400
+  rules=  16 len=  80000 keys= 20 compile=     0.5ms   16312993.7 ns/decision denials=0/400
+  rules=  16 len=  20000 keys=  1 compile=     0.2ms     247606.1 ns/decision denials=0/20
+
+### validation timings
+width=64 len=4000 compile_us=463.9 first_decide_us=4.7 warm_ns=174.1 actual_wrapper_us=502.5 graph_charge=614429
+width=256 len=4000 compile_us=6201.1 first_decide_us=1.6 warm_ns=180.0 actual_wrapper_us=6201.9 graph_charge=614400
+width=768 len=4000 compile_us=55116.3 first_decide_us=10.2 warm_ns=184.4 actual_wrapper_us=54260.2 graph_charge=614400
+width=64 len=20000 compile_us=478.8 first_decide_us=1.4 warm_ns=173.2 actual_wrapper_us=450.7 graph_charge=614400
+width=256 len=20000 compile_us=6229.8 first_decide_us=5.6 warm_ns=177.6 actual_wrapper_us=6314.6 graph_charge=614400
+width=768 len=20000 compile_us=55237.3 first_decide_us=8.9 warm_ns=193.7 actual_wrapper_us=54087.5 graph_charge=614400
+
+### validation limits
+intersect-not width=8 rlimit=None compile_ms=0.16 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=8 rlimit=Some(128) compile_ms=0.11 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=8 rlimit=Some(1024) compile_ms=0.10 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=8 rlimit=Some(10000) compile_ms=0.11 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=44 rlimit=None compile_ms=33.96 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=44 rlimit=Some(128) compile_ms=33.73 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=44 rlimit=Some(1024) compile_ms=33.53 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=44 rlimit=Some(10000) compile_ms=33.76 decide=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] })
+intersect-not width=48 rlimit=None compile_ms=18.08 decide=Err(GraphBudget { limit: 102400 })
+intersect-not width=48 rlimit=Some(128) compile_ms=17.84 decide=Err(GraphBudget { limit: 102400 })
+intersect-not width=48 rlimit=Some(1024) compile_ms=17.57 decide=Err(GraphBudget { limit: 102400 })
+intersect-not width=48 rlimit=Some(10000) compile_ms=19.49 decide=Err(GraphBudget { limit: 102400 })
+
+### more band 44 3000
+  k= 44 no failure in 3000 events
+
+### more band 45 3000
+  k= 45 decides fine for 1 events, then fails: GraphBudget { limit: 102400 }
+
+### mem rules
+retained RSS per compiled rule (default store: mlimit unset)
+  n=     1 width=    0 mlimit=    unset accepted=     1 after_add=     131072 peak=     131072 held=     131072 (131072 B/rule) vsz=     8634368 None
+  n=    64 width=    0 mlimit=    unset accepted=    64 after_add=    2723840 peak=    2723840 held=    2723840 (42560 B/rule) vsz=    48562176 None
+  n=   256 width=    0 mlimit=    unset accepted=   256 after_add=    9162752 peak=    9166848 held=    9166848 (35808 B/rule) vsz=   170246144 None
+  n=  1024 width=    0 mlimit=    unset accepted=  1024 after_add=   39325696 peak=   39329792 held=   39329792 (38408 B/rule) vsz=   656986112 None
+state-heavy rules (wide union under a star)
+  n=    64 width=  256 mlimit=    unset accepted=    64 after_add=   10997760 peak=   10997760 held=   10997760 (171840 B/rule) vsz=   656154624 None
+  n=   256 width=  256 mlimit=    unset accepted=   256 after_add=   38854656 peak=   38854656 held=   38854656 (151776 B/rule) vsz=   656154624 None
+same work with the opt-in store mlimit = 8 MiB
+  n=  1024 width=    0 mlimit=  8388608 accepted=     6 after_add=      12288 peak=      12288 held=      12288 (2048 B/rule) vsz=   656154624 Some("Runtime(Limit(MemoryLimitExceeded { usage: 4300800, limit: 4194304 }))")
+  n=   256 width=  256 mlimit=  8388608 accepted=     6 after_add=     118784 peak=     118784 held=     118784 (19797 B/rule) vsz=   656154624 Some("Runtime(Limit(MemoryLimitExceeded { usage: 4300800, limit: 4194304 }))")
+
+### trace rules 1024 0
+  rules=  1024 k=   0 compile=      38.7ms d_rss=    47116288 (   46012 B/rule) vsz=   657227776
+
+### shapes rss star-union 1536 16
+  star-union     k=  1536 rules=   16 compile=    1694.8ms d_rss=    13365248 (    835328 B/rule) vsz=    26705920
+
+### trace intern
+candidate bytes bound by the rule head (encoded per decision)
+  rounds=   2000 fresh=false pad=   0 compile=    0.1ms d_rss=       86016 (    43.0 B/round) denials=0 errors=0
+  rounds=   2000 fresh= true pad=   0 compile=    0.0ms d_rss=      286720 (   143.4 B/round) denials=0 errors=0
+  rounds=  20000 fresh= true pad=   0 compile=    0.0ms d_rss=     3518464 (   175.9 B/round) denials=0 errors=0
+  rounds=  20000 fresh= true pad= 200 compile=    0.0ms d_rss=      970752 (    48.5 B/round) denials=0 errors=15766
+
+### validation payload
+prebuilt_candidate unused_bytes=1024 engine_only_ns=1052.3
+prebuilt_candidate unused_bytes=65536 engine_only_ns=56106.9
+
+### more poison 32 50000
+  big=     32 rounds= 50000 phaseA_errs= 23508/50000 firstA@round= 26492 after   1059720 bytes: ArenaExhausted   | phaseB(already-interned, tiny) ok= 500 err=   0 | phaseC(NEW distinct tiny) err=100000/100000 firstC@0
+
+### more coord 4096 40000
+  big=  4096 rounds= 40000 history-push errs= 39745/40000 first=#255 ArenaExhausted | candidate errs= 39745/40000 first=#255 ArenaExhausted
+
+### more ints 300000
+  distinct_ints=   300000 errs= 366984 first=#116508 ArenaExhausted d_rss=89423872 (298.1 B/value)
+
+### validation sharing
+original store first_error=Some((255, ArenaExhausted))
+fresh same-arity store new_value=Err(ArenaExhausted)
+fresh same-arity store existing_value=Ok(())
+
+### validation deep not 80000
+kind=not depth=80000 rlimit=None compile_ms=9.058 result=ACCEPTED
+stage compile kind=not depth=80000 rlimit=None
+stage done
+
+### validation deep star 80000
+kind=star depth=80000 rlimit=None compile_ms=7.283 result=ACCEPTED
+stage compile kind=star depth=80000 rlimit=None
+stage done
+
+### validation deep union 80000
+kind=union depth=80000 rlimit=None compile_ms=22.912 result=ACCEPTED
+stage compile kind=union depth=80000 rlimit=None
+stage done
+
+### validation deep concat 80000
+kind=concat depth=80000 rlimit=None compile_ms=13.898 result=ACCEPTED
+stage compile kind=concat depth=80000 rlimit=None
+stage done
+
+### validation deep intersect 80000
+kind=intersect depth=80000 rlimit=None compile_ms=23.514 result=ACCEPTED
+stage compile kind=intersect depth=80000 rlimit=None
+stage done
+
+### validation deep not 80000 128
+kind=not depth=80000 rlimit=Some(128) compile_ms=0.484 result=Runtime(Limit(ResourceLimitExceeded { used: 128, limit: 128 }))
+stage compile kind=not depth=80000 rlimit=Some(128)
+stage done
+
+### validation presence
+matching: trace=Ok(Deny { failed_precondition: "hit", allowed_fixes: [] }) wrapper=Some(RuleDenial { event: Record([("action", Str("edit")), ("resource", Int(0))]), failed_precondition: "hit", allowed_fixes: [] })
+different_same_type: trace=Ok(Grant) wrapper=None
+absent: trace=Ok(Grant) wrapper=None
+wrong_type: trace=Err(FieldType { field: "resource", expected: Int, found: Str }) wrapper=Some(RuleDenial { event: Record([("action", Str("edit")), ("resource", Str("wrong"))]), failed_precondition: "policy failed: field resource holds int values, got string", allowed_fixes: [] })
+
+### oracle auditx 4096 800
+  big= 4096 rounds=   800 audit_reported_denials=   545 enforced_denials_returned=   545 first="policy failed: history arena exhausted"
+
+### oracle auditx 8 6000
+  big=    8 rounds=  6000 audit_reported_denials=     0 enforced_denials_returned=     0 first=""
+
+### oracle multi
+  only the LATER rule matches the history
+    rules=2 DENY msg="B" (expect: B must deny)
+  only the EARLIER rule matches
+    rules=2 DENY msg="A" (expect: A must deny)
+  BOTH match; only the first diagnostic is reported
+    rules=2 DENY msg="A" (expect: at least one denial)
+  earlier Forbid cannot be masked by a later Require that passes
+    rules=2 DENY msg="A" (expect: A denies)
+  earlier Require (unmet) plus later Forbid (met) -> one Deny either way
+    rules=2 DENY msg="A" (expect: deny)
+  deny counts across 8 rules, all matching
+    rules=8 DENY msg="F" (expect: deny)
+
+### oracle exh 1 5
+differential: checked=88704 mismatches=0 wrapper_divergences=0 skipped(fixture/limits)=28800
+    skip UnboundVariable: 16128
+
+### oracle exh 1 6 long
+differential: checked=44352 mismatches=0 wrapper_divergences=0 skipped(fixture/limits)=14400
+    skip UnboundVariable: 8064
+
+### oracle exh 1 6 wrap
+differential: checked=88704 mismatches=0 wrapper_divergences=0 skipped(fixture/limits)=28800
+    skip UnboundVariable: 16128
+
+All pinned outcome checks passed; timings are observations, not assertions.

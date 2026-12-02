@@ -1,0 +1,24 @@
+[package]
+name = "junco-audit-repros"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98.1"
+publish = false
+
+[dependencies]
+junco-policy = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["bench-cursor-cache"] }
+history-semantics = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["runtime", "std", "cache", "bench-cursor-cache"] }
+history-store = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["runtime", "std"] }
+history-syntax = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["std"] }
+junco-core = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["std"] }
+
+[features]
+counters = ["history-semantics/test-util", "junco-policy/test-util"]
+
+[[bin]]
+name = "count"
+path = "src/bin/count.rs"
+required-features = ["counters"]
+
+[profile.release]
+debug = false
