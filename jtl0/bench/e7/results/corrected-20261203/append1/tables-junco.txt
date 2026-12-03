@@ -1,0 +1,24 @@
+### results/latest/corrected/append1/e7-junco.log
+| tag | n/rep | median ns | rep median range ns | min ns | max ns | reps | spread |
+|---|---|---|---|---|---|---|---|
+| e7u_B_candidate_make_record | 280 | 71 | 70-80 | 60 | 26489 | 5 | 373.1x SPREAD>3x |
+| e7u_B_ingest_make_record | 8185 | 70 | 61-70 | 50 | 64771 | 5 | 925.3x SPREAD>3x |
+| e7u_B_ingest_push | 8185 | 151 | 150-160 | 130 | 255107 | 5 | 1689.5x SPREAD>3x |
+| e7u_B_never_seen_cold | 1 | 127338 | 104906-196127 | 104906 | 196127 | 5 | 1.5x ok |
+| e7u_B_never_seen_warm | 279 | 237945 | 222947-255437 | 3888 | 536322 | 5 | 2.3x ok |
+
+KV rows (rep 1):
+  e7_budgets: engine=junco arm=B requested { mlimit=none rlimit=none } store_reported { mlimit=none rlimit=none } semantics=mlimit:store-wide accounted bytes shared by interned graph + retained history (graph half = mlimit/2); rlimit:regex constructors per rule at compile AND concrete node visits per rule per event at match; source=history_store::StoreLimits (junco 06a887e, 9fe1eb3)
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7_config: engine=junco arm=B rule_nodes=87 head=(who=?p,n=?a,where=?r) mode=Forbid tail=All.TEST(own AND pred).UNION(k=0..3).N*(O*N*)^k field_capacity=3 window_enforcement=none: the whole stream is retained
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7u_B_never_seen_cold: engine=junco n=1 median_ns=122369 deny=0 errors=0 engine_counters=not-reachable-via-TracePolicy (junco 06a887e still keeps WorkCounters { events, derivative_misses, event_classes, successor_hits, successor_misses, guard_hits } behind cfg(any(test, feature = "test-util")) on CompiledRule/RuleRuntime; the public entry point measured here is TracePolicy::decide, which exposes no counter accessors. The junco side of E7 is wall clock only; the only public work surface at this pin is the rlimit budget itself (LimitError::ResourceLimitExceeded { used, limit } reports used == limit, never the real count), so work per decision is bounded by refusal sweeps, not counted.)
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7u_B_never_seen_warm: engine=junco n=279 median_ns=222947 deny=0 errors=0 engine_counters=not-reachable-via-TracePolicy (junco 06a887e still keeps WorkCounters { events, derivative_misses, event_classes, successor_hits, successor_misses, guard_hits } behind cfg(any(test, feature = "test-util")) on CompiledRule/RuleRuntime; the public entry point measured here is TracePolicy::decide, which exposes no counter accessors. The junco side of E7 is wall clock only; the only public work surface at this pin is the rlimit budget itself (LimitError::ResourceLimitExceeded { used, limit } reports used == limit, never the real count), so work per decision is bounded by refusal sweeps, not counted.)
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7u_bytes: engine=junco arm=B rss_kib=6904 history_len=8185 events_ingested=8185 engine_reported_history_bytes=2038065 engine_reported_graph_bytes=615786 store_limits={ mlimit=none rlimit=none } (NEW at 06a887e: history_bytes/graph_bytes are public on Store, so junco's bytes are no longer RSS-only; `683cfeb` published no equivalent counter)
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7u_ingest: engine=junco arm=B events=8185 cuts=0 refreshes=0 make_records_built=8185 make_record_ns_per_record=172 push_ns_per_event=270 window_refresh_ns_per_event=0 ingest_ns_per_event_engine_owned=270 ingest_ns_per_event_including_record_construction=443 per_key_state_reposts=none(junco keeps no per-key state directory) retention_op=none(adapter retains the complete stream) history_len=8185
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7u_verdicts: engine=junco arm=B asks=280 deny=0 error=0 allow=280
+    (reps: ['n', 'n', 'n', 'n', 'n'])

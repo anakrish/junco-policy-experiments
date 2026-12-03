@@ -1,0 +1,1 @@
+KV tag=e7_fixture scenario=windowed trace=results/latest/corrected/windowed/fixture/trace.jsonl grid=results/latest/corrected/windowed/fixture/candidates.json rounds=300 events=8765 cuts=29 cut_size=16 cut_every=10 candidates=38 asks=11400 distinct_fed_keys=38

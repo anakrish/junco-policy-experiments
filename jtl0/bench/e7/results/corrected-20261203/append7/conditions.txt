@@ -1,0 +1,100 @@
+results/latest/corrected/append7/e7-junco.log:===== REP 1/5 engine=junco scenario=append7 wall=2026-12-03T14:55:39-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39011927 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1036672 full avg10=0.00 avg60=0.00 avg300=0.00 total=1027774
+results/latest/corrected/append7/e7-junco.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85587056 full avg10=5.84 avg60=5.35 avg300=5.62 total=82345992
+results/latest/corrected/append7/e7-junco.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:exit=0 arm=B rep=1
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39013087 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1036933 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028034
+results/latest/corrected/append7/e7-junco.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85612884 full avg10=5.84 avg60=5.35 avg300=5.62 total=82371618
+results/latest/corrected/append7/e7-junco.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:===== REP 2/5 engine=junco scenario=append7 wall=2026-12-03T14:55:39-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39014273 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1036951 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028052
+results/latest/corrected/append7/e7-junco.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85624169 full avg10=5.84 avg60=5.35 avg300=5.62 total=82382039
+results/latest/corrected/append7/e7-junco.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:exit=0 arm=B rep=2
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39015061 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037060 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028160
+results/latest/corrected/append7/e7-junco.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85639033 full avg10=5.84 avg60=5.35 avg300=5.62 total=82396666
+results/latest/corrected/append7/e7-junco.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:===== REP 3/5 engine=junco scenario=append7 wall=2026-12-03T14:55:40-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39015542 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037378 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028478
+results/latest/corrected/append7/e7-junco.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85640311 full avg10=5.84 avg60=5.35 avg300=5.62 total=82397631
+results/latest/corrected/append7/e7-junco.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:exit=0 arm=B rep=3
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39018307 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037478 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028578
+results/latest/corrected/append7/e7-junco.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85660723 full avg10=5.84 avg60=5.35 avg300=5.62 total=82417312
+results/latest/corrected/append7/e7-junco.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:===== REP 4/5 engine=junco scenario=append7 wall=2026-12-03T14:55:40-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39019834 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037505 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028604
+results/latest/corrected/append7/e7-junco.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85670353 full avg10=5.84 avg60=5.35 avg300=5.62 total=82426154
+results/latest/corrected/append7/e7-junco.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:exit=0 arm=B rep=4
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39021040 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037677 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028776
+results/latest/corrected/append7/e7-junco.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85694471 full avg10=5.84 avg60=5.35 avg300=5.62 total=82450049
+results/latest/corrected/append7/e7-junco.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:===== REP 5/5 engine=junco scenario=append7 wall=2026-12-03T14:55:40-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39021336 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037677 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028776
+results/latest/corrected/append7/e7-junco.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85695825 full avg10=5.84 avg60=5.35 avg300=5.62 total=82451183
+results/latest/corrected/append7/e7-junco.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-junco.log:exit=0 arm=B rep=5
+results/latest/corrected/append7/e7-junco.log:PSI_cpu[after]=some avg10=0.98 avg60=1.51 avg300=1.47 total=39022086 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-junco.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037780 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028879
+results/latest/corrected/append7/e7-junco.log:PSI_io[after]=some avg10=6.39 avg60=5.59 avg300=5.80 total=85708281 full avg10=6.23 avg60=5.43 avg300=5.63 total=82463481
+results/latest/corrected/append7/e7-junco.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:===== REP 1/5 engine=jtl0 scenario=append7 wall=2026-12-03T14:55:39-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39013162 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1036933 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028034
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85613835 full avg10=5.84 avg60=5.35 avg300=5.62 total=82372490
+results/latest/corrected/append7/e7-jtl0.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:exit=0 arm=default rep=1
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39013421 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1036951 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028052
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85618518 full avg10=5.84 avg60=5.35 avg300=5.62 total=82377018
+results/latest/corrected/append7/e7-jtl0.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:===== REP 2/5 engine=jtl0 scenario=append7 wall=2026-12-03T14:55:39-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39013651 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1036951 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028052
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85619766 full avg10=5.84 avg60=5.35 avg300=5.62 total=82378032
+results/latest/corrected/append7/e7-jtl0.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:exit=0 arm=default rep=2
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39014193 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1036951 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028052
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85622329 full avg10=5.84 avg60=5.35 avg300=5.62 total=82380405
+results/latest/corrected/append7/e7-jtl0.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:===== REP 3/5 engine=jtl0 scenario=append7 wall=2026-12-03T14:55:40-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39018830 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037478 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028578
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85661309 full avg10=5.84 avg60=5.35 avg300=5.62 total=82417690
+results/latest/corrected/append7/e7-jtl0.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:exit=0 arm=default rep=3
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39019491 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037505 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028604
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85663696 full avg10=5.84 avg60=5.35 avg300=5.62 total=82419925
+results/latest/corrected/append7/e7-jtl0.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:===== REP 4/5 engine=jtl0 scenario=append7 wall=2026-12-03T14:55:40-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[before]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39019526 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037505 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028604
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[before]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85665093 full avg10=5.84 avg60=5.35 avg300=5.62 total=82421175
+results/latest/corrected/append7/e7-jtl0.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:exit=0 arm=default rep=4
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[after]=some avg10=1.19 avg60=1.56 avg300=1.48 total=39019750 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037505 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028604
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[after]=some avg10=6.04 avg60=5.51 avg300=5.79 total=85669478 full avg10=5.84 avg60=5.35 avg300=5.62 total=82425391
+results/latest/corrected/append7/e7-jtl0.log:LOAD[after]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:===== REP 5/5 engine=jtl0 scenario=append7 wall=2026-12-03T14:55:40-06:00 cpus=8-9 =====
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[before]=some avg10=0.98 avg60=1.51 avg300=1.47 total=39022125 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[before]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037780 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028879
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[before]=some avg10=6.39 avg60=5.59 avg300=5.80 total=85709720 full avg10=6.23 avg60=5.43 avg300=5.63 total=82464905
+results/latest/corrected/append7/e7-jtl0.log:LOAD[before]=4.25 3.12 2.31
+results/latest/corrected/append7/e7-jtl0.log:exit=0 arm=default rep=5
+results/latest/corrected/append7/e7-jtl0.log:PSI_cpu[after]=some avg10=0.98 avg60=1.51 avg300=1.47 total=39022321 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+results/latest/corrected/append7/e7-jtl0.log:PSI_memory[after]=some avg10=0.00 avg60=0.00 avg300=0.00 total=1037780 full avg10=0.00 avg60=0.00 avg300=0.00 total=1028879
+results/latest/corrected/append7/e7-jtl0.log:PSI_io[after]=some avg10=6.39 avg60=5.59 avg300=5.80 total=85713486 full avg10=6.23 avg60=5.43 avg300=5.63 total=82468393
+results/latest/corrected/append7/e7-jtl0.log:LOAD[after]=4.25 3.12 2.31

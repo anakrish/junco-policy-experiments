@@ -1,5 +1,12 @@
 # [junco-policy](https://github.com/junco-org/junco-policy) experiments
 
+## Independent temporal engine: jtl0
+
+[`jtl0/`](jtl0/) contains the bounded, dependency-free temporal policy engine, its tests,
+and the corrected five-repetition [Junco comparison](jtl0/bench/e7/README.md).
+It is an independent implementation, not part of Junco. Build and test from `jtl0/`;
+the benchmark is a separate workspace under `jtl0/bench/e7/`.
+
 ## Junco [`56a1a7b`](https://github.com/junco-org/junco-policy/commit/56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794) (2026-12-01)
 
 Latest upstream revision checked on 2026-12-02. The new

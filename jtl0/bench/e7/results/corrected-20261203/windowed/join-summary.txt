@@ -1,0 +1,46 @@
+parsed jtl0=285000 rows/5 reps junco=171000 rows/5 reps
+PAIR jtl0=W128 junco=A128: joined=11400 reps=5 agree=11400 (100.00%) disagree=0 uncert_disagreements=0 flips=0 errors=0 oracle_errors=0 status=PASS
+  MIX jtl0 arm=W128: allow=10108 deny=1292
+  MIX junco arm=A128: allow=10108 deny=1292
+PAIR jtl0=W512 junco=A512: joined=11400 reps=5 agree=11280 (98.95%) disagree=120 uncert_disagreements=120 flips=0 errors=0 oracle_errors=0 status=PASS
+  MIX jtl0 arm=W512: allow=9869 deny=1411 uncert=120
+  MIX junco arm=A512: allow=9989 deny=1411
+  DIS round=10 cand=c-never-5000 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5000, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5001 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5001, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5002 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5002, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5003 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5003, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5004 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5004, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+PAIR jtl0=default junco=B: joined=11400 reps=5 agree=3620 (31.75%) disagree=7780 uncert_disagreements=7780 flips=0 errors=0 oracle_errors=0 status=PASS
+  MIX jtl0 arm=default: allow=562 deny=3058 uncert=7780
+  MIX junco arm=B: allow=7522 deny=3878
+  DIS round=10 cand=c-never-5000 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5000, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5001 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5001, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5002 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5002, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5003 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5003, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+  DIS round=10 cand=c-never-5004 sample=0 jtl0=uncert junco=allow
+    jtl0: Uncertification { rule_id: "hot_key", why: Truncated, note: "key (5004, 0) is not resident and a scan of the retained store reached its oldest \n                 retained position without collecting the own-key feeders rule hot_key declares \n                 it needs; retention has dropped position
+    junco: grant
+PAIR jtl0=D128 junco=A128: joined=11400 reps=5 agree=11400 (100.00%) disagree=0 uncert_disagreements=0 flips=0 errors=0 oracle_errors=0 status=PASS
+  MIX jtl0 arm=D128: allow=10108 deny=1292
+  MIX junco arm=A128: allow=10108 deny=1292
+PAIR jtl0=T128 junco=A128: joined=11400 reps=5 agree=11400 (100.00%) disagree=0 uncert_disagreements=0 flips=0 errors=0 oracle_errors=0 status=PASS
+  MIX jtl0 arm=T128: allow=10108 deny=1292
+  MIX junco arm=A128: allow=10108 deny=1292

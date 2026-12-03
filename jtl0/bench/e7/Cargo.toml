@@ -1,0 +1,23 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT License.
+
+# E7: jtl0 vs junco on one shared, keyed, windowed trace. A separate crate (its own workspace) so
+# the jtl0 kernel keeps zero dependencies; junco is pinned to one public commit.
+[package]
+name = "jtl0-bench-e7"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+jtl0 = { path = "../.." }
+junco-core = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794" }
+history-store = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["runtime", "std"] }
+history-semantics = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["runtime", "std", "cache"] }
+history-syntax = { git = "https://github.com/junco-org/junco-policy", rev = "56a1a7b1e7ad81c7f283bb3a8cc0b8dcdbf4a794", features = ["std"] }
+
+[profile.release]
+debug = false

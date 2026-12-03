@@ -1,0 +1,4 @@
+parsed jtl0=9800 rows/5 reps junco=9800 rows/5 reps
+PAIR jtl0=default junco=B: joined=1960 reps=5 agree=1960 (100.00%) disagree=0 uncert_disagreements=0 flips=0 errors=0 oracle_errors=0 status=PASS
+  MIX jtl0 arm=default: allow=558 deny=1402
+  MIX junco arm=B: allow=558 deny=1402

@@ -1,0 +1,11 @@
+parsed jtl0 VERD lines=166500 reasons=15000
+parsed junco VERD lines=99900 reasons=142
+PAIR jtl0=W128 junco=A128: joined=11100 jtl0_only=0 junco_only=0 agree=11100 (100.00%) disagree=0
+  MIX jtl0 arm=W128: allow=10108 deny=992
+  MIX junco arm=A128: allow=10108 deny=992
+PAIR jtl0=W512 junco=A512: joined=11100 jtl0_only=0 junco_only=0 agree=10956 (98.70%) disagree=144
+  MIX jtl0 arm=W512: allow=9836 deny=1120 uncert=144
+  MIX junco arm=A512: allow=9980 deny=1120
+PAIR jtl0=default junco=B: joined=11100 jtl0_only=0 junco_only=0 agree=3240 (29.19%) disagree=7860
+  MIX jtl0 arm=default: allow=562 deny=2678 uncert=7860
+  MIX junco arm=B: allow=7522 deny=3578

@@ -1,0 +1,35 @@
+### run.sh output
+| tag | n | median ns | min ns | max ns | reps | spread |
+|---|---|---|---|---|---|---|
+| e7u_A128_hot_resident_cold | 5 | 1680 | 1030 | 21370 | 3 | 12.7x SPREAD>3x |
+| e7u_A128_hot_resident_warm | 1495 | 2180 | 950 | 7770 | 3 | 3.6x SPREAD>3x |
+| e7u_A128_ingest_make_record | 19565 | 110 | 80 | 3640 | 3 | 33.1x SPREAD>3x |
+| e7u_A128_ingest_push | 8465 | 140 | 130 | 4380 | 3 | 31.3x SPREAD>3x |
+| e7u_A128_ingest_window_refresh | 300 | 31320 | 9080 | 75041 | 3 | 2.4x ok |
+| e7u_A128_never_seen_cold | 24 | 1040 | 980 | 4560 | 3 | 4.4x SPREAD>3x |
+| e7u_A128_never_seen_warm | 7176 | 3730 | 1700 | 15050 | 3 | 4.0x SPREAD>3x |
+| e7u_A128_over_cap_cold | 8 | 1060 | 1000 | 1170 | 3 | 1.1x ok |
+| e7u_A128_over_cap_warm | 2392 | 3730 | 920 | 33741 | 3 | 9.0x SPREAD>3x |
+| e7u_A512_hot_resident_cold | 5 | 1500 | 1000 | 17981 | 3 | 12.0x SPREAD>3x |
+| e7u_A512_hot_resident_warm | 1495 | 2490 | 960 | 38630 | 3 | 15.5x SPREAD>3x |
+| e7u_A512_ingest_make_record | 19565 | 110 | 80 | 3530 | 3 | 32.1x SPREAD>3x |
+| e7u_A512_ingest_push | 8465 | 140 | 130 | 20550 | 3 | 146.8x SPREAD>3x |
+| e7u_A512_ingest_window_refresh | 300 | 115201 | 9020 | 238992 | 3 | 2.1x ok |
+| e7u_A512_never_seen_cold | 24 | 1030 | 980 | 1770 | 3 | 1.7x ok |
+| e7u_A512_never_seen_warm | 7176 | 14110 | 1710 | 169111 | 3 | 12.0x SPREAD>3x |
+| e7u_A512_over_cap_cold | 8 | 1040 | 1000 | 1400 | 3 | 1.3x ok |
+| e7u_A512_over_cap_warm | 2392 | 14110 | 950 | 36861 | 3 | 2.6x ok |
+| e7u_B_hot_resident_cold | 5 | 1500 | 1060 | 19591 | 3 | 13.1x SPREAD>3x |
+| e7u_B_hot_resident_warm | 1495 | 2230 | 950 | 358333 | 3 | 160.7x SPREAD>3x |
+| e7u_B_ingest_make_record | 19565 | 100 | 80 | 264821 | 3 | 2648.2x SPREAD>3x |
+| e7u_B_ingest_push | 8465 | 140 | 130 | 124021 | 3 | 885.9x SPREAD>3x |
+| e7u_B_never_seen_cold | 24 | 1050 | 980 | 1750 | 3 | 1.7x ok |
+| e7u_B_never_seen_warm | 7176 | 118661 | 1710 | 407813 | 3 | 3.4x SPREAD>3x |
+| e7u_B_over_cap_cold | 8 | 1050 | 990 | 1500 | 3 | 1.4x ok |
+| e7u_B_over_cap_warm | 2392 | 109071 | 940 | 366023 | 3 | 3.4x SPREAD>3x |
+
+KV rows (rep 1):
+  e7_budgets: engine=junco arm=A128 requested { mlimit=none rlimit=none } store_reported { mlimit=none rlimit=none } semantics=mlimit:store-wide accounted bytes shared by interned graph + retained history (graph half = mlimit/2); rlimit:regex constructors per rule at compile AND concrete node visits per rule per event at match; source=history_store::StoreLimits (junco 06a887e, 9fe1eb3)
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])
+  e7_config: engine=junco arm=A128 rule_nodes=53 head=(principal=?p,action=?a,resource=?r) mode=Forbid tail=All.TEST(own AND pred).UNION(k=0..3).N*(O*N*)^k field_capacity=3 window_enforcement=caller ring of last 128 events + History::from_events per round
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])

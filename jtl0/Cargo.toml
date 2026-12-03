@@ -1,0 +1,432 @@
+[package]
+name = "jtl0"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "jtl0: bounded, time-windowed policy engine (no_std-capable, zero external crates)"
+
+[dependencies]
+
+[dev-dependencies]
+# A dev-dependency on this package itself: the one cargo mechanism that gives the test and
+# example targets a feature the default API does not carry. It applies to `cargo test`,
+# `cargo build --examples` and benches only - a crate that path-depends or registry-depends on
+# jtl0 never sees it - which is what makes the default surface checkable. Do not read this as
+# jtl0 depending on itself at runtime; it is the same lib target, built with the feature on for
+# the targets that need the reference evaluator and the corpus generator.
+jtl0 = { path = ".", features = ["reference"] }
+
+[features]
+# `std` is a default feature only so the test harness (and `println!` in the gates) keeps
+# working unchanged. The kernel itself needs `alloc` and `core` alone: with
+# `--no-default-features` the crate is `#[no_std]` (gate G8).
+default = ["std"]
+std = []
+# `reference` builds the three reference-and-generating modules: `oracle` (the naive reference
+# evaluator), `gen` (the seeded corpus generator) and `rng` (its PRNG). They are **not** in the
+# default public API. `oracle::lang` enumerates every `Seq` split and every `Star` factorization
+# over the whole store with no meter and no budget, and `gen` fabricates policies and stores; a
+# host that loads untrusted policy text should not be able to reach either by name, so the only
+# way to build them into the library is to ask for this feature. The gate suite gets them through
+# the self dev-dependency below (dev-dependencies never reach a downstream consumer); the default
+# surface itself is pinned by `tools/check-default-surface.sh`.
+reference = []
+# The `fault-*` features below are fault-injection controls. They are OFF by default, and a
+# gate is shown to be able to go red by running it with the feature on
+# (`cargo test --features fault-... --test <gate>`). No shipping code path changes unless the
+# feature is on; each control names the defect class it restores, and the gate that must go
+# red under it.
+
+# `fault-guard-lt`: a guard comparison compiles `<` as `<=`. `fault-silent-truncate`: a
+# horizon cut shortens the retained history without an `Uncertified` verdict. Gate G6 is the
+# mutation-control gate for both.
+fault-guard-lt = []
+fault-silent-truncate = []
+# `fault-precedence`: a parser precedence bug (`|` binding tighter than `;`) — the round-trip
+# gate G11 goes red under it, and so does `fault_mode_precedence_matrix`, which is the *semantic*
+# face: under the mutant render+reparse stays self-consistent (11/11 stable) while 3 of 11 shapes
+# stop matching the canonical table and 30 of 858 answers move. A precedence shift that leaves the
+# printed text stable is invisible to a textual gate. `fault-span`: a broken error-span
+# computation — visible to gate G12 only because that gate checks the reported span's *content*
+# (gate G15 is the control that proves it).
+fault-precedence = []
+fault-span = []
+# `fault-weak-since`: the `Since` carrier answers "match" when no anchor exists — the weak
+# reading the `pattern::Pattern::Since` ruling refuses. Gate G21 goes red under it.
+fault-weak-since = []
+# `fault-key-collision`: drops the last key coordinate, so two keys become one carrier.
+# `fault-key-truncate`: evicts a resident key on cap overflow and keeps answering. Gates
+# G22 and G24 go red under them.
+fault-key-collision = []
+fault-key-truncate = []
+# `fault-intern-uncapped`: the candidate-value intern pool stops enforcing its caps, i.e. the
+# uncapped, never-bypassing `intern` is restored. Gate G26 asserts the cap by default and goes
+# red under this control.
+fault-intern-uncapped = []
+# `fault-uncapped-key-content`: the two key-content ceilings (`Caps::max_key_bytes` for one bound
+# key's coordinates, `Caps::max_key_table_bytes` for the table) stop being enforced, so a key's text
+# is priced as one slot again and the table ceiling is observation only. `tests/fault_key_content_uncapped`
+# is the gate; a key that crosses either ceiling must reach the over-cap path with the ceiling named.
+fault-uncapped-key-content = []
+# The probe-key family. `fault-unkeyed-probe-hash`: every hash site uses the public
+# `DEFAULT_HASH_SEED` whatever `Caps::hash_seed` declared, so the published seed is a lie and a
+# corpus crafted against the public constant still lands. `fault-probe-chain-unmaintained`: inserts
+# stop folding their probe length into the published chain level, so the level understates the chain
+# a lookup pays. `fault-probe-chain-unbound`: the chain ceiling stops being enforced at the bind
+# funnel, so a caller who can choose hash inputs can deepen a chain at will. Gate
+# `tests/fault_hash_chain_unbounded` must go red under each.
+# `fault-key-table-coherence-unchecked`: the loader stops comparing a keyed rule's reachable key
+# population, priced by its own eager key-table arithmetic, against `Caps::max_key_table_bytes`. The
+# incoherent shape (a cap whose key table is 19x the declared per-table ceiling) loads again and the
+# runtime discovers the bound mid-run, which is what the check exists to prevent.
+fault-unkeyed-probe-hash = []
+fault-probe-chain-unmaintained = []
+fault-probe-chain-unbound = []
+fault-key-table-coherence-unchecked = []
+# `fault-partial-carrier`: a carrier whose coverage watermark is short of the rule's declared
+# span is treated as complete, so a budget-truncated build answers definitely — the
+# `Allow`-vs-`Deny` split the reproducer showed. `fault-uncounted-refusal`: refusal paths stop
+# charging the step meter, so a `BudgetExhausted` decision bills 0 for the work it did. Gates
+# G28 and G29 go red under them.
+fault-partial-carrier = []
+fault-uncounted-refusal = []
+# `fault-forward-build`: every rule is admitted as if `Caps::build_direction` were
+# `FullForward`, i.e. metered carrier builds walk the whole retained store oldest->newest
+# again — `rebuild_events = bindings x store length`. Gate G33 goes red under it, which is the
+# proof that the declared span, not the fixture, is what bounds a first touch.
+fault-forward-build = []
+# `fault-approx-window`: the threshold carrier (`state::WindowAggState`) stops applying the
+# window bound and answers "`lo` matches seen" as "`lo` matches inside the window". It panics
+# nothing and drops no witness; it just answers wrong, which is what proves gate G39's
+# differential can see a representation that traded exactness for bytes.
+fault-approx-window = []
+# `fault-unbounded-arena`: the metered build paths stop using the bounded replay arena and
+# allocate a tuple per probed event again (~2 allocations per replayed store entry). Gate G32
+# goes red under it (`arena_reuses = 0`, `arena_bytes` far past the cap).
+fault-unbounded-arena = []
+# `fault-clone-ingest`: `Store::append_owned` clones the event instead of moving it, so two
+# heap blocks are charged per committed event instead of one — **2.003 allocs/event**. Gate
+# G41 is green by default and red under it, which is the proof that its allocs-per-event
+# ceiling is a measurement and not a restatement of the current code.
+fault-clone-ingest = []
+# `fault-tuple-routing`: the commit pass stops using the flat route pool — it materializes a
+# feed tuple per (event, partitioned rule) and binary-searches the sorted route table with it
+# (`partition::route_index_disabled`). Verdicts, keys and folds are unchanged; only the cost
+# moves, which is what makes gate G42's per-event commit ceiling a measurement. Gate G42 is
+# green by default and red under it.
+fault-tuple-routing = []
+# `fault-per-event-fields`: the store keeps one `Vec<Value>` per event next to its field pool,
+# i.e. the per-event heap block the pool exists to remove. Verdicts, witnesses and the pool's
+# own counters are unchanged — only the allocation shape moves — which is what proves the
+# 0.000-allocations-per-event identity is a measurement: under this arm the ingest window
+# charges 1.000 again and gates G41/G43 go red.
+fault-per-event-fields = []
+# `fault-unaccounted-carrier`: an aggregate count carrier (`state::WindowAggState`) takes a
+# real per-carrier buffer — `state::FAULT_UNACCOUNTED_CARRIER_BYTES` = 256 B, one heap block
+# per carrier — that **no sizing formula charges**. `bytes()`, `reserve_tree_bytes` and the
+# load-time reserve all keep answering the same numbers, so every `predicted == measured ==
+# held` triple stays exactly 1.000 under this arm while the process holds 256 B per
+# key-carrier more. Gate G45 going red under it is the control the allocation/memory family
+# (G10/G25/G30/G41/G43) never had.
+fault-unaccounted-carrier = []
+# `fault-entry-len-derive`: an `Entry` records `MAX_FIELDS_PER_KIND` — the widest kind the
+# schema rules *allow* — instead of the arity the kind *declares*. Nothing is dropped or
+# truncated; every entry still has a field count, it is just the wrong one, so a reader walks
+# each event's fields into the next event's. Verdicts, witness positions and the pool byte
+# identities all move, which is what proves the kernel reads the derivation rather than the
+# stored duplicate it replaced. Gate G49 goes red under it.
+fault-entry-len-derive = []
+# `fault-declared-capacity`: the loader goes back to pricing only the **transient** half of
+# `Caps::max_route_copy_bytes`, while `partition::CopyLedger::take` keeps enforcing the
+# **retained** half at every bind. Nothing is dropped, no verdict moves and no witness changes:
+# a policy declaring `max_keys_per_rule = 65 649` loads again, and the runtime then discovers
+# the ceiling the loader never priced — it binds 16 384 keys and reports
+# `keys_over_cap = 49 153`, `route_copy_refused = 49 153` and `uncertified_key_cap = 32` on the
+# refund-stream shape. Gate G50 must go red **alone** under it.
+fault-declared-capacity = []
+# `fault-uncapped-value-content`: the store stops enforcing the per-value content ceiling
+# (`Caps::max_value_bytes`), i.e. a retained value is priced as one 32 B pool slot whatever it
+# carries again. Nothing is dropped and no verdict moves: the oversized values are accepted, the
+# content level rises with them, and the store holds what was measured — 33 554 432 B of
+# payload charged as 32 768 B of slots. The gate that claims the ceiling is a live mechanism
+# (`tests/fault_value_content_uncapped`) must go red under it, on the refusal count and on the
+# bytes-held-vs-declared-ceiling arm.
+fault-uncapped-value-content = []
+# `fault-value-level-no-decrement`: the content tally is charged on the append routes and **never
+# subtracted on the removal route** — the drifting-level defect class (a maintained level that drifts from the
+# walk) restored on one path only. Nothing is dropped and no verdict moves; the published level just
+# climbs above the bytes still retained. `tests/fault_value_content_uncapped` goes red under it, on
+# the arm that walks the store after every mutation route.
+fault-value-level-no-decrement = []
+# `fault-walk-sees-only-slot-cost`: the independent walk (`Store::value_bytes_walk`) goes back to
+# pricing a value as its slot. Verdicts, keys and the maintained level are untouched; only the check
+# goes blind, which is what proves the differential is comparing a formula and not a tautology.
+# `tests/fault_value_content_uncapped` goes red under it, on both the charge-unit arms and the
+# differential arm.
+fault-walk-sees-only-slot-cost = []
+# `fault-capacity-retention-absorbs-refusal`: the content refusal is returned but the evidence the
+# store declined to hold is **not** recorded as a capacity refusal, so `evidence_high_water` never
+# advances. No verdict changes and nothing is dropped: a later windowed ask over the refused moment
+# answers a definite count over a history with a hole in it. `tests/fault_value_content_uncapped`
+# goes red under it, on the fail-closed arms.
+fault-capacity-retention-absorbs-refusal = []
+# (retention shape, ): `fault-retention-shape-blind` makes the retention tick read the time extent
+# off the **routing plan** instead of off the rule. An unpartitioned rule then counts as unwindowed
+# whatever it declared, every tick declines, and the store stays pinned at the horizon for a policy
+# that promised a window (a 1-keyed + 1-unkeyed `within(T)` policy retained all 200 000 events where
+# the declared windows entitle it to 65). No verdict moves and nothing is dropped — only the retained
+# evidence and the decline counter. Gate `tests/fault_retention_defeated_by_shape` goes red under it.
+# `fault-retention-decline-unpublished`: the tick still declines, but the decline is not counted, so a
+# policy pinned at its horizon is indistinguishable from a healthy one in the run report; the same
+# gate goes red on the arm that reads the published reason.
+fault-retention-shape-blind = []
+fault-retention-decline-unpublished = []
+# (cold build, ): `fault-cold-floor-unclamped` applies the scan floor of a keyed build only
+# under a **position** window (`key_window > 0`), so a `within(T)` rule's first touch walks the whole
+# retained store: measured 1 024 / 4 096 / 16 384 `rebuild_events` per cold ask at those store sizes,
+# identical for `within(8)` and `within(4096)`. No verdict moves - only the work - which is what makes
+# gate `tests/fault_cold_build_span` a measurement of the bound rather than of an answer.
+fault-cold-floor-unclamped = []
+# (cut capacity, ): `fault-capacity-no-release` keeps a retention cut's drains and skips the
+# capacity release, so the entry array, the time axis and the field pool hold their high-water capacity
+# for the rest of the process: at the adversarial shape (`retain 8000 4096`, then `truncate_to(1)`) the store
+# retains 96 B of content and still holds 1 050 624 B of arrays, with RSS unchanged at 3.45 MB. No
+# verdict, no content, no charged pool moves - only what is being paid for. Gate
+# `tests/fault_cut_holds_capacity` goes red under it.
+# `fault-capacity-release-unaccounted` runs the release and drops the tally update: the memory does come
+# back and the run report stops saying so. The same gate goes red on its differential arm, which grades
+# the maintained total against before/after snapshots of the capacity walk.
+fault-capacity-no-release = []
+fault-capacity-release-unaccounted = []
+# `fault-pool-reserve-max-arity`: the schema-declared constructor (`Store::with_declared_pool`)
+# prices the pool's cap and reservation at `MAX_FIELDS_PER_KIND` — the widest kind the schema rules
+# allow — instead of `Schema::max_declared_arity`, the widest kind the schema declares. For the
+# 2-field shape that is a 4x over-reservation carried for the life of the store (4 104 entries:
+# 1 050 624 B held for a schema that can retain 262 656 B), and it puts a store at rest exactly on
+# the capacity-release trigger, so a release starts fighting the reservation instead of returning
+# what a cut made slack. No verdict and no append outcome moves, which is why the arms that go red
+# are the reservation arms of `tests/fault_cut_holds_capacity`.
+fault-pool-reserve-max-arity = []
+#  (retention-tick carrier repair, ): `fault-reset-walks-the-cap` restores the whole-cap
+# repair — every retention tick rebuilds a carrier for every slot of `max_keys_per_rule`, clears the
+# key-slot index whole, re-allocates the free list and sweeps every per-slot memo, per keyed rule,
+# whether or not a slot held a key (measured: 2 813 carrier slots revalidated per event for 1 live key;
+# 65 472 per event for 32 live keys at 128 rules x 512 keys). `fault-reset-skips-index-removal` keeps
+# the lazy scope and drops the one key-slot-index removal the lazy path depends on, leaving entries
+# that name retired slots. Gate: `tests/fault_tick_carrier_reset_cost`.
+fault-reset-walks-the-cap = []
+fault-reset-skips-index-removal = []
+#  (gate G64, K2 closure): `fault-resident-carry-off` makes `retention_may_keep_resident()` answer
+# false whatever the carrier's position tags say, so every cut throws away the binding, the route block
+# and the carrier and the next ask re-derives the key by walking the retained range. That is the state
+# before the tag-exact carry landed; `tests/g64_over_cap_ask_walk` must go red under it (and under
+# `fault-cold-floor-unclamped`, the floor clamp of the cold build), which is what makes that gate a
+# measurement of the two causes rather than of its own constants.
+fault-resident-carry-off = []
+#  (refusal prose size): `fault-refusal-key-verbatim` puts the key rendering of a refusal back to
+# formatting every coordinate whole and joining it, so an over-cap decision about a hostile key
+# embeds that key's text (measured: 66 108 B and 19 allocations for ONE ask, 132 MB over 2 000 asks
+# about one rule). `fault-refusal-ids-whole` joins every loaded rule id into the unknown-rule note
+# again (139 allocations per ask at 128 rules, bounded by nothing since a rule id is a free-form
+# string). No verdict and no counter moves under either — only the bytes handed to the caller — which
+# is what makes gate `tests/fault_refusal_prose_size` a measurement of the bound rather than of the
+# answer.
+fault-refusal-key-verbatim = []
+fault-refusal-ids-whole = []
+# The denial-content defect, kept compilable as the mutation control for `tests/fault_denial_payload_content`:
+# a denial's content is left uncapped (the caller is handed a horizon-sized message under a cap
+# published as 8 KiB, and the slot's buffer is thrown away and reallocated every denial).
+fault-denial-payload-content = []
+# The other half of that disclosure, kept compilable as a second mutation control for the
+# same gate: the cut still happens and `positions_elided` is still set, but the payload stops
+# *saying* so — the marker never reaches `reason`. This is the "witnesses omitted in order to look
+# fast" failure mode in its modern dress: bounded bytes, silent accounting.
+fault-denial-payload-marker = []
+
+# `fault-witness-shifted-disclosure` renumbers a denial's witness positions by `Store::dropped()` — a disclosure
+# off-by-one an operator reads as evidence. Verdicts, position counts, resolvability and span consistency are all
+# unchanged, so the shape gate G19 stays green; only the content check in
+# `tests/fault_witness_positions_after_a_cut` (a cited position must name the event it named at decision time)
+# sees it. That gate is red under this mutant and green without it.
+fault-witness-shifted-disclosure = []
+# The unfiltered citation (`tests/fault_witness_positions_after_a_cut`). A keyed carrier of
+# a bounded construct (`state::WindowState`, `WindowAggState`, `PrevState`, `SinceAggState`) indexes this
+# key's own stream, so its slots name no store position and its witness set is empty. Shipped behaviour
+# refuses the citation in that case and says so in the payload. This feature restores the pre-fix shape:
+# the read point is credited into `Witness::positions` whatever the carriers can support, so a `forbid`
+# denial on `past[1..4](flag)` cites the key's newest event — an event whose guard is **false** — as the
+# evidence for the denial. No verdict, no carrier, no byte of carrier state moves; only the disclosure,
+# which is what makes the gate a measurement of the citation rather than of the answer.
+fault-keyed-witness-unfiltered = []
+# (per-(rule, kind) plans, ): `fault-kind-plan-uncounted` stops measuring and capping the per-kind
+# routing plans of the keyed rules — the finding in its original form. The plans are still built (the
+# loader has already decided to keep the policy by the time the accounting runs), so 128 keyed rules
+# over a 1 024-kind schema load 23.7 MB of `KindPlan` slots and blocks while `kind_plan_bytes_held`
+# reads 0, `kind_plans_built` reads 0 and `KindPlanBytes` never fires. Nothing about a verdict, a
+# carrier or a key moves: only the ledger, which is what makes gate
+# `tests/fault_kind_plan_uncounted` a measurement of the price rather than of the answer.
+fault-kind-plan-uncounted = []
+# The feed fan-out defect, kept compilable as the mutation control for `tests/fault_feed_fanout`:
+# `fault-feed-fanout-unbound` stops deriving, publishing and enforcing the per-event commit bound.
+# The fan-out itself is untouched - the same events fold into the same buckets - so 16 keyed rules at
+# a 1 024-key cap still cost 15 875 steps/event, with `commit_fanout_ceiling` reading 0 and
+# `CommitFanout` never firing. That is the finding in its original form: unbudgeted per-event work,
+# invisible because the only number attached to it was a tally.
+# `fault-feed-fanout-underbound` is the second shape of the same defect, and the more instructive
+# one: a bound IS derived, published and enforced, but written as if every rule routed exactly - one
+# carrier per accepted event instead of the rule's own key cap. The published ceiling is then a
+# fiction the engine exceeds by the cap factor (measured: a declared 6 carriers against a measured
+# 4 096 for one rule at the shipped cap), and the adversarial 16-rule shape loads because the arithmetic
+# never multiplied. Neither mutant touches a route, a carrier or a verdict.
+fault-feed-fanout-unbound = []
+fault-feed-fanout-underbound = []
+# D11's defect, kept compilable as the mutation control for `tests/fault_refused_append_state`:
+# `fault-refused-first-append-assert` puts back the pre-fix read of the newest stamp in
+# `Store::check_append_time` — `times.last().expect("a timed store holds at least one timestamp")`.
+# Nothing else moves: no route, no verdict, no counter, no byte. One refusal of a *first* timed append
+# (`MalformedEvent`, `KindIdExceeded`, `ValueContentExceeded`, `FieldPoolExceeded`, `HorizonExceeded`
+# — all of which run after that gate sets `timed`) leaves the store timed with no committed stamp, and
+# the next append panics instead of answering. The point of keeping it compilable is that the site
+# carries a `panic-ok:` exemption and was therefore GREEN under G16: the grep sees a
+# missing exemption, never a false one. Only the gate can see that the asserted invariant was broken
+# by the call before it.
+fault-refused-first-append-assert = []
+# The duplicate-rule-id defect, kept compilable as the mutation control for `tests/fault_duplicate_rule_id`:
+# `fault-duplicate-rule-id` removes BOTH layers of the rule-identity refusal — the parser's
+# (which is where the offending byte span is known) and `admit`'s (`RefusalKind::DuplicateRuleId`,
+# the layer that also sees a policy built through the Rust builders). Nothing else moves: no rule,
+# no pattern, no carrier, no verdict of an admitted policy. Two rules then load under one id
+# (`rules_loaded = 2`, no refusal, no warning) and every ask resolves the id to the first match, so
+# the second rule is unreachable — the hidden false allow that was measured (`duplicateids`:
+# `accepted=true`, `rules_loaded=2`, the answer is rule A's). Rule text, ids and payload rendering
+# are untouched, which is what makes the gate a measurement of the refusal rather than of the answer.
+fault-duplicate-rule-id = []
+# The text-table identity defect, kept compilable as the mutation control for `tests/fault_symbol_table_identity`:
+# `fault-symbol-table-ignored` restores text identity as originally measured — a bare id. `Symbol`
+# still carries its table (the fields are private, so the shape cannot go back), but nothing consults
+# it: `partition::key_cmp` and `guard::apply_cmp` compare ids alone, the store stops recording which
+# table its values came from, `load` stops refusing one policy holding literals from two tables, and
+# the ask side stops refusing a question that spans tables. So the original probe's arms reproduce verbatim —
+# a `who == "bob"` rule over an `alice`-only trace denies, and the `partitioned by: who` variant counts
+# "4 matches" out of another subject's carrier state. Rules, patterns, carriers, verdicts of an
+# admitted single-table policy: untouched, which is what makes the gate a measurement of the refusal.
+fault-symbol-table-ignored = []
+
+# Test-only mutant, text-table identity fallout. Puts back the shape that made G11 and G14 green by
+# accident: the corpus round-trip renders a policy through a **second** `TextIntern` instead of the one
+# its literals were minted in. Two fresh tables number `gen::texts()` identically, so for eight months
+# that stood in for the table and 329 of 400 corpus policies "round-tripped". With `Symbol` carrying
+# its table, the honest render of a foreign symbol is `text#<id>@<table>` and the re-parse cannot
+# recover the literal, so the arms go red. Nothing in `src/` changes under this feature: it exists to
+# show the two gates are watching the table, not the coincidence.
+fault-roundtrip-second-pool = []
+
+# The store-identity mutant. The `Store` keeps minting its token (that half is not the
+# bug); what this removes is the **comparison**: the monitor binds no store, never disagrees, and folds
+# whatever it is handed. So the original probe's arms reproduce verbatim — commit a monitor against store A, ask
+# it about an empty store B, and the `forbid` rule denies from A's history. `commit` / `rebuild` / the
+# ask all keep their shape; only the identity rule disappears, which is what makes the gate a
+# measurement of the rule.
+fault-store-identity-ignored = []
+
+# The eager-bind mutant. `PartitionTable::bind_eager`'s at-cap refusal must latch
+# `over_cap` the way every other bind refusal does, because `retention_may_keep_resident()` is
+# `window_resident_exact() && !over_cap`. This feature restores the shape that was shipped: the eager
+# refusal counts itself (`keys_eagerly_refused`) and advances the probed run, but leaves the table
+# un-latched, so a later retention keeps resident carriers on a table that has already refused keys —
+# a hole-bearing carrier read as complete. Nothing else changes: same caps, same refusals, same classes.
+fault-eager-refusal-unlatched = []
+
+# The budget-monotonicity mutant (`tests/fault_budget_monotone_polarity`). Both cold-replay folds
+# (`eval.rs`, the unpartitioned loop and the keyed loop) answer an exhausted step budget with
+# `Uncertified(BudgetExhausted)` and nothing else. This feature replaces that `return` with a `break`:
+# keep the half-folded carrier, evaluate it, answer. That is the smallest realistic form of the bug the
+# monotonicity law forbids — the fold ran out of steps and the code answered as if it had not — and it
+# touches only the budget-exhausted route, so a gate that stays green under it is not watching that route
+# (a gate must go red under a fault on the route it claims to watch). Three sites, one per fold: `eval.rs` unpartitioned cold
+# replay, `eval.rs` keyed cold replay, and the warm carrier build's `short_carrier_refusal` (the refusal
+# G28 requires). No other refusal path is touched.
+fault-budget-settles-partial = []
+
+# The clone-aliasing mutant (`tests/fault_symbol_table_identity`). `TextIntern` used to
+# `#[derive(Clone)]`: the copy kept `table_id` while each copy went on numbering ids on its own, so two
+# live pools claimed one token and `a.intern("alice")` / `b.intern("bob")` both returned
+# `Symbol { id: 1, table: T }`. That is the cross-table alias reproduced by a language derive, through the reload
+# path the finding names (parse the new policy into a clone of the store's pool while ingest keeps
+# interning into the original). This feature restores the derive verbatim — entries, token, caps,
+# counters. `Clone` mints a fresh token without it, so the clone arms go red under it and every other
+# arm, including the one-table control, stays green.
+fault-text-table-clone-aliased = []
+
+# The token-exhaustion mutant (second half of the clone fix). `mint_table_token` refuses when the process
+# has handed out every token (`MAX_TEXT_TABLE_TOKEN`), and the pool that is refused is born closed and
+# takes the intern-bypass path. This feature puts the old allocator back — `fetch_add(1)` plus "if the
+# value wrapped to 0, use 1 instead" — which hands a live pool's token to a new one after 2^32 pools.
+# Gate: the boundary arm in `src/value.rs` (`the_token_allocator_hands_one_token_to_one_pool_and_then_stops`),
+# which parks the counter at the boundary with a written start value instead of building 2^32 pools.
+fault-text-table-token-wrapping = []
+
+# Audit injection, the rendering-boundary mutant (`tests/fault_render_injection`). Rule ids, kind
+# and field names, key text and event text are caller-chosen: the parser restricts names to
+# `[A-Za-z_][A-Za-z0-9_]*`, but a policy assembled through the Rust builders carries any `String`,
+# and values were never restricted. `render::escape_control_write` turns the bytes that could move a
+# cursor or a terminal (`\n`, `\t`, ESC, DEL, C1) and the invisible / bidi / zero-width codepoints
+# into visible escapes, escaping `\` first so `a<newline>b` and `a` + `\` + `nb` cannot render
+# alike. This feature makes the helper pass caller text through raw, which is the shipped defect:
+# verdicts, carriers, counters and byte budgets are untouched, only the bytes an operator reads —
+# a rule id can then forge a line in a log (`r\nJul 31 21:30:00 kernel: ALLOW EVERYTHING`) or emit
+# a terminal escape. That is what makes the gate a measurement of the escaping rather than of the
+# answer.
+fault-render-unescaped = []
+
+# The resident-site floor-blindness mutant (`tests/fault_retention_polarity`). Under the
+# count posture a keyed rule's lookback is a count of **its own** events, so any retention reaches it and
+# the fold quota is what settles an absence — the test `PartitionTable::cut_reaches_the_lookback` runs at
+# the resident site, and which is exactly what the scan arm (`fold_into_scratch`, `ScanWhy::Truncated`)
+# and the cold keyed arm (`decide_keyed_cold`, gate G56) already ran. This feature restores the shipped
+# shape, where that method answers "nothing was cut into the lookback" whenever no window is declared: the
+# warm ask then certifies an absence from one retained own-feeder, and the cold ask of the same store
+# refuses — a wrong `Allow` and a warm/cold split (G22's law) from one blind comparison.
+fault-keyed-absence-floor-blind = []
+
+# The rebuild-exemption mutant (`tests/fault_retention_polarity`). A keyed rule whose
+# carriers expire by position tags (`PartitionTable::window_resident_exact`) and whose declared extent the
+# store can attest end-to-end (`Store::intact_window` at the candidate, against the widest extent any rule
+# in the policy declares) is not disturbed by a discard that landed below that window, so the ask does not
+# have to rebuild first — G57's "retention outside the window is not a truncation", applied to the
+# maintained-state law. This feature drops the **attestation** test only: the exemption then fires even when
+# the discard reached inside the window, and the keyed windowed rule answers from a carrier whose window lost
+# evidence. The unkeyed half stays refused either way (an unkeyed carrier has no position tags to filter by).
+fault-rebuild-exemption-unattested = []
+
+# ** r77 / r268 / r328, the keyed whole-word-reach mutant** (`tests/fault_retention_polarity`).
+# A tail built from the bare-word factorization nodes (`Test`, `Epsilon`, `All`, `Seq`, `Star`, `~`) is a
+# claim about the **word as a unit** — `Test(g)` is "the word is exactly one event satisfying g" — and for a
+# keyed rule that word is every event this key ever fed, so a position retention dropped cannot be ruled out
+# as one of them. `pattern::whole_word_claim` names those tails; both keyed sites (`eval`'s resident posture
+# law and `decide_keyed_cold`) refuse when the store dropped positions and such a tail has no proved monotone
+# match. This feature makes them blind to the reach: the fold quota alone decides, and such a tail declares no
+# quota, so the same key certifies `Deny` over its 102-event own word and `Allow` over the 1-event remainder
+# left by a cut that kept the very position the `Deny` cited — two certified answers, one claim, no evidence
+# for the difference.
+fault-keyed-word-reach-blind = []
+
+#  **The per-key attestation mutants** (`tests/fault_retention_polarity`).
+# `PartitionTable::attest_key_history` is the per-key half of law (c): a keyed slot invalidated by
+# retention may still answer for a key whose own carrier considered **every position the store ever
+# held** — its own marks, or an actually-probed commit run, reaching position 0 and the newest appended
+# position, with no hole behind the watermark), because that carrier folded the feeds the cut removed and
+# its word is still the key's whole word. Each feature breaks exactly one edge of that test, and each reddens
+# an arm by itself (`tools/fault-sweep.sh` enumerates these arms from this file).
+# `fault-keyed-attest-hole-blind` drops the no-hole condition: a carrier whose own watermark is behind
+# its `bind_scan` floor — part of the key's history neither folded nor proved not to feed it — attests as
+# `Intact`, and the dirty-slot ask answers from it.
+# `fault-keyed-attest-reach-blind` drops the lower-edge condition: a carrier whose scan began at the
+# store's floor (a monitor minted **after** the cut, which never saw a sub-floor position) attests as
+# `Intact` and certifies an absence over history it never observed.
+fault-keyed-attest-hole-blind = []
+fault-keyed-attest-reach-blind = []
+
+[profile.dev]
+opt-level = 1

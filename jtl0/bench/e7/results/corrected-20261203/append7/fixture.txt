@@ -1,0 +1,1 @@
+KV tag=e7_fixture scenario=append7 trace=results/latest/corrected/append7/fixture/trace.jsonl grid=results/latest/corrected/append7/fixture/candidates.json rounds=280 events=8185 cuts=0 cut_size=16 cut_every=10 candidates=7 asks=1960 distinct_fed_keys=38

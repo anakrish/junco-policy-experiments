@@ -1,0 +1,122 @@
+### run.sh output
+| tag | n | median ns | min ns | max ns | reps | spread |
+|---|---|---|---|---|---|---|
+| e7j_D128_hot_resident_cold | 5 | 1550 | 1160 | 8550 | 3 | 5.5x SPREAD>3x |
+| e7j_D128_hot_resident_warm | 1495 | 2710 | 130 | 26870 | 3 | 9.9x SPREAD>3x |
+| e7j_D128_ingest_append | 8465 | 50 | 50 | 44460 | 3 | 889.2x SPREAD>3x |
+| e7j_D128_ingest_commit_round | 300 | 260 | 250 | 1460 | 3 | 5.6x SPREAD>3x |
+| e7j_D128_ingest_retention | 29 | 3230 | 660 | 6160 | 3 | 1.9x ok |
+| e7j_D128_never_seen_cold | 24 | 1320 | 1000 | 2620 | 3 | 2.0x ok |
+| e7j_D128_never_seen_warm | 7176 | 5380 | 120 | 57531 | 3 | 10.7x SPREAD>3x |
+| e7j_D128_over_cap_cold | 8 | 1340 | 1300 | 1390 | 3 | 1.0x ok |
+| e7j_D128_over_cap_warm | 2392 | 5380 | 1470 | 29240 | 3 | 5.4x SPREAD>3x |
+| e7j_T128_hot_resident_cold | 5 | 1610 | 1350 | 9670 | 3 | 6.0x SPREAD>3x |
+| e7j_T128_hot_resident_warm | 1495 | 520 | 150 | 5550 | 3 | 10.7x SPREAD>3x |
+| e7j_T128_ingest_append | 8465 | 60 | 50 | 2010 | 3 | 33.5x SPREAD>3x |
+| e7j_T128_ingest_commit_round | 300 | 1040 | 1020 | 2800 | 3 | 2.7x ok |
+| e7j_T128_ingest_retention | 29 | 4420 | 4380 | 8161 | 3 | 1.8x ok |
+| e7j_T128_never_seen_cold | 24 | 1040 | 180 | 1470 | 3 | 1.4x ok |
+| e7j_T128_never_seen_warm | 7176 | 200 | 130 | 1470 | 3 | 7.3x SPREAD>3x |
+| e7j_T128_over_cap_cold | 8 | 200 | 180 | 220 | 3 | 1.1x ok |
+| e7j_T128_over_cap_warm | 2392 | 200 | 170 | 2290 | 3 | 11.4x SPREAD>3x |
+| e7j_W128_hot_resident_cold | 5 | 1580 | 1190 | 16030 | 3 | 10.1x SPREAD>3x |
+| e7j_W128_hot_resident_warm | 1495 | 500 | 140 | 8380 | 3 | 16.8x SPREAD>3x |
+| e7j_W128_ingest_append | 8465 | 50 | 50 | 8710 | 3 | 174.2x SPREAD>3x |
+| e7j_W128_ingest_commit_round | 300 | 1080 | 1030 | 388982 | 3 | 360.2x SPREAD>3x |
+| e7j_W128_ingest_retention | 29 | 7750 | 4910 | 36591 | 3 | 4.7x SPREAD>3x |
+| e7j_W128_never_seen_cold | 24 | 1020 | 170 | 1600 | 3 | 1.6x ok |
+| e7j_W128_never_seen_warm | 7176 | 180 | 120 | 4431 | 3 | 24.6x SPREAD>3x |
+| e7j_W128_over_cap_cold | 8 | 190 | 170 | 240 | 3 | 1.3x ok |
+| e7j_W128_over_cap_warm | 2392 | 180 | 160 | 750 | 3 | 4.2x SPREAD>3x |
+| e7j_W512_hot_resident_cold | 5 | 1550 | 1190 | 10130 | 3 | 6.5x SPREAD>3x |
+| e7j_W512_hot_resident_warm | 1495 | 510 | 140 | 20770 | 3 | 40.7x SPREAD>3x |
+| e7j_W512_ingest_append | 8465 | 50 | 50 | 10580 | 3 | 211.6x SPREAD>3x |
+| e7j_W512_ingest_commit_round | 300 | 1080 | 1020 | 3351 | 3 | 3.1x SPREAD>3x |
+| e7j_W512_ingest_retention | 29 | 18680 | 13670 | 22120 | 3 | 1.2x ok |
+| e7j_W512_never_seen_cold | 24 | 680 | 170 | 1210 | 3 | 1.8x ok |
+| e7j_W512_never_seen_warm | 7176 | 190 | 120 | 11770 | 3 | 61.9x SPREAD>3x |
+| e7j_W512_over_cap_cold | 8 | 190 | 170 | 230 | 3 | 1.2x ok |
+| e7j_W512_over_cap_warm | 2392 | 190 | 160 | 17850 | 3 | 93.9x SPREAD>3x |
+| e7j_default_hot_resident_cold | 5 | 1440 | 1120 | 8130 | 3 | 5.6x SPREAD>3x |
+| e7j_default_hot_resident_warm | 1495 | 2700 | 120 | 182081 | 3 | 67.4x SPREAD>3x |
+| e7j_default_ingest_append | 8465 | 50 | 50 | 151781 | 3 | 3035.6x SPREAD>3x |
+| e7j_default_ingest_commit_round | 300 | 270 | 250 | 1180 | 3 | 4.4x SPREAD>3x |
+| e7j_default_ingest_retention | 29 | 2690 | 690 | 6630 | 3 | 2.5x ok |
+| e7j_default_never_seen_cold | 24 | 1310 | 960 | 2240 | 3 | 1.7x ok |
+| e7j_default_never_seen_warm | 7176 | 83520 | 110 | 238771 | 3 | 2.9x ok |
+| e7j_default_over_cap_cold | 8 | 1320 | 1300 | 1400 | 3 | 1.1x ok |
+| e7j_default_over_cap_warm | 2392 | 134451 | 1490 | 253362 | 3 | 1.9x ok |
+
+KV rows (rep 1):
+  e7_config: engine=jtl0 arm=W128 horizon=8448 caps { key_state_window=128 max_key_state_bytes_per_rule=8000000 max_keys_per_rule=16 max_fallback_scan_steps_per_rule=1000000 max_horizon=8448 max_window=1024 max_state_bytes_per_rule=262144 max_state_bytes_total=2097152 max_field_pool_bytes=811008 key_materialization=Lazy window_repr=Aggregate build_direction=SpanBounded } load_key_state_reserve=374244 key_state_rules=1 key_state_disarmed=0 fallback_armed=1 fallback_disarmed=0 scan_charge_refused=0
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])
+  e7j_D128_hot_resident_cold: engine=jtl0 n=5 median_ns=1550 decision_steps=2.60 rebuild_events=28.00 partition_rebuilds=1.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=56.00 replay_own_events=0.80 fold_charges=0.80 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_D128_hot_resident_warm: engine=jtl0 n=1495 median_ns=2710 decision_steps=142.55 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.97 fallback_probes=69.95 fallback_answers=0.97 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=1.65 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_D128_never_seen_cold: engine=jtl0 n=24 median_ns=1310 decision_steps=31.33 rebuild_events=12.83 partition_rebuilds=0.46 dir_probes=0.00 dir_reposts=0 fallback_scans=0.54 fallback_probes=15.17 fallback_answers=0.54 keys_over_cap=0.04 uncert_key_cap=0.00 replay_positions_examined=25.67 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_D128_never_seen_warm: engine=jtl0 n=7176 median_ns=5380 decision_steps=253.03 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.99 fallback_probes=126.01 fallback_answers=0.99 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_D128_over_cap_cold: engine=jtl0 n=8 median_ns=1320 decision_steps=57.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=28.00 fallback_answers=1.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_D128_over_cap_warm: engine=jtl0 n=2392 median_ns=5380 decision_steps=250.07 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=124.52 fallback_answers=1.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.04 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_T128_hot_resident_cold: engine=jtl0 n=5 median_ns=1600 decision_steps=2.60 rebuild_events=28.00 partition_rebuilds=1.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=56.00 replay_own_events=0.80 fold_charges=0.80 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_T128_hot_resident_warm: engine=jtl0 n=1495 median_ns=520 decision_steps=7.21 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.97 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=3.10 directory_postings_used=3.10
+    (reps: ['n', 'n', 'n'])
+  e7j_T128_never_seen_cold: engine=jtl0 n=24 median_ns=1060 decision_steps=1.00 rebuild_events=12.83 partition_rebuilds=0.46 dir_probes=0.54 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.04 uncert_key_cap=0.00 replay_positions_examined=25.67 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_T128_never_seen_warm: engine=jtl0 n=7176 median_ns=200 decision_steps=1.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.99 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_T128_over_cap_cold: engine=jtl0 n=8 median_ns=200 decision_steps=1.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=1.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_T128_over_cap_warm: engine=jtl0 n=2392 median_ns=200 decision_steps=1.41 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=1.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.21 directory_postings_used=0.21
+    (reps: ['n', 'n', 'n'])
+  e7j_W128_hot_resident_cold: engine=jtl0 n=5 median_ns=1580 decision_steps=2.60 rebuild_events=28.00 partition_rebuilds=1.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=56.00 replay_own_events=0.80 fold_charges=0.80 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W128_hot_resident_warm: engine=jtl0 n=1495 median_ns=500 decision_steps=7.20 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.97 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=3.10 directory_postings_used=3.10
+    (reps: ['n', 'n', 'n'])
+  e7j_W128_never_seen_cold: engine=jtl0 n=24 median_ns=940 decision_steps=1.00 rebuild_events=12.83 partition_rebuilds=0.46 dir_probes=0.54 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.04 uncert_key_cap=0.00 replay_positions_examined=25.67 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W128_never_seen_warm: engine=jtl0 n=7176 median_ns=180 decision_steps=1.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.99 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W128_over_cap_cold: engine=jtl0 n=8 median_ns=190 decision_steps=1.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=1.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W128_over_cap_warm: engine=jtl0 n=2392 median_ns=180 decision_steps=1.18 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=1.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.09 directory_postings_used=0.09
+    (reps: ['n', 'n', 'n'])
+  e7j_W512_hot_resident_cold: engine=jtl0 n=5 median_ns=1600 decision_steps=2.60 rebuild_events=28.00 partition_rebuilds=1.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=56.00 replay_own_events=0.80 fold_charges=0.80 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W512_hot_resident_warm: engine=jtl0 n=1495 median_ns=510 decision_steps=12.46 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.97 dir_reposts=0 fallback_scans=0.02 fallback_probes=2.60 fallback_answers=0.02 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=3.15 directory_postings_used=3.11
+    (reps: ['n', 'n', 'n'])
+  e7j_W512_never_seen_cold: engine=jtl0 n=24 median_ns=680 decision_steps=1.00 rebuild_events=12.83 partition_rebuilds=0.46 dir_probes=0.54 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.04 uncert_key_cap=0.00 replay_positions_examined=25.67 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W512_never_seen_warm: engine=jtl0 n=7176 median_ns=190 decision_steps=9.57 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.99 dir_reposts=0 fallback_scans=0.02 fallback_probes=8.57 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W512_over_cap_cold: engine=jtl0 n=8 median_ns=190 decision_steps=1.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=1.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_W512_over_cap_warm: engine=jtl0 n=2392 median_ns=190 decision_steps=5.55 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=1.00 dir_reposts=0 fallback_scans=0.02 fallback_probes=1.98 fallback_answers=0.02 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.31 directory_postings_used=0.29
+    (reps: ['n', 'n', 'n'])
+  e7j_bytes: engine=jtl0 arm=W128 rss_kib=5900 state_bytes_predicted=0 state_bytes_measured=0 state_bytes_held=832 key_table_bytes=369956 key_state_bytes=368068 key_state_reserve_bytes=0 monitor_measured_state_bytes=832 monitor_key_table_bytes=369956 keys_live=0 keys_over_cap=1 distinct_keys=0 store_len=8001 intern_entries=0 intern_bytes=0 store_field_pool_bytes=768096 store_approx_bytes=1152144
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])
+  e7j_counters: engine=jtl0 arm=W128 key_table_bytes=369956 key_table_bytes_peak=371684 max_key_table_bytes=1048576 key_table_bytes_over_ceiling=0 slot_index_probes=11117 slot_index_probe_steps=11425 slot_index_probe_len_max=5 route_probes=8465 route_probe_steps=747 route_probe_len_max=5 kind_name_lookups=0 kind_name_probe_steps=0 kind_name_probe_len_max=0 carrier_slots_reset=16 carrier_slots_revalidated=0 resident_carriers_kept=0 denial_payload_bytes=426397 denial_payload_bytes_max=431 payload_oversize=0 store_content_bytes=1152144 store_field_pool_bytes=768096 store_capacity_retained_bytes=1150464 store_time_index_bytes=0 content_over_charged=1.50 capacity_over_content=1.00
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])
+  e7j_default_hot_resident_cold: engine=jtl0 n=5 median_ns=1440 decision_steps=2.60 rebuild_events=28.00 partition_rebuilds=1.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=56.00 replay_own_events=0.80 fold_charges=0.80 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_default_hot_resident_warm: engine=jtl0 n=1495 median_ns=2690 decision_steps=917.45 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.97 fallback_probes=855.22 fallback_answers=0.80 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=1.67 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_default_never_seen_cold: engine=jtl0 n=24 median_ns=1310 decision_steps=31.33 rebuild_events=12.83 partition_rebuilds=0.46 dir_probes=0.00 dir_reposts=0 fallback_scans=0.54 fallback_probes=15.17 fallback_answers=0.54 keys_over_cap=0.04 uncert_key_cap=0.00 replay_positions_examined=25.67 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_default_never_seen_warm: engine=jtl0 n=7176 median_ns=83520 decision_steps=4060.53 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.99 fallback_probes=4056.37 fallback_answers=0.02 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_default_over_cap_cold: engine=jtl0 n=8 median_ns=1320 decision_steps=57.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=28.00 fallback_answers=1.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_default_over_cap_warm: engine=jtl0 n=2392 median_ns=134311 decision_steps=6013.94 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=3936.01 fallback_answers=0.73 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.73 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n'])
+  e7j_ingest: engine=jtl0 arm=W128 events=8465 rounds=300 cuts=29 append_ns_per_event=69 commit_ns_per_event=86 retention_ns_per_event=27 ingest_ns_per_event=183 key_state_dir_reposts=3712 repost_postings_per_event=0.439 repost_postings_per_cut=128
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])
+  e7j_value_charge: engine=jtl0 arm=W128 max_value_bytes(declared)=8192 store_value_bytes(content)=384048 store_value_bytes_peak=384048 store_value_bytes_max=16 store_value_refusals=0 store_charged_bytes(slots+content)=1152144 store_charged_ceiling_bytes(caps_afford)=555810816 content_over_charged=0.333 charged_over_ceiling=0.0021
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])
+  e7j_verdicts: engine=jtl0 arm=W128 asks=11100 deny=992 uncert=0 allow=10108
+    (reps: ['n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n', 'n'])

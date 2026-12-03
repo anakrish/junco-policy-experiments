@@ -1,0 +1,45 @@
+### results/latest/corrected/append-all/e7-jtl0.log
+| tag | n/rep | median ns | rep median range ns | min ns | max ns | reps | spread |
+|---|---|---|---|---|---|---|---|
+| e7j_default_candidate_make_event | 10640 | 20 | 20-20 | 20 | 18044 | 5 | 902.2x SPREAD>3x |
+| e7j_default_fed_extra_cold | 8 | 1984 | 1834-2575 | 1783 | 2815 | 5 | 1.4x ok |
+| e7j_default_fed_extra_warm | 2232 | 218249 | 212618-220693 | 1964 | 867298 | 5 | 4.0x SPREAD>3x |
+| e7j_default_hot_cold | 5 | 2013 | 1914-3026 | 1342 | 15298 | 5 | 7.6x SPREAD>3x |
+| e7j_default_hot_warm | 1395 | 571 | 551-581 | 180 | 44453 | 5 | 77.9x SPREAD>3x |
+| e7j_default_ingest_append | 8185 | 50 | 50-50 | 40 | 81993 | 5 | 1639.9x SPREAD>3x |
+| e7j_default_ingest_commit_round | 280 | 1703 | 1403-2004 | 812 | 19296 | 5 | 11.3x SPREAD>3x |
+| e7j_default_ingest_make_event | 8185 | 20 | 20-20 | 20 | 30186 | 5 | 1509.3x SPREAD>3x |
+| e7j_default_never_seen_cold | 24 | 1843 | 1784-1963 | 1243 | 16601 | 5 | 9.0x SPREAD>3x |
+| e7j_default_never_seen_warm | 6696 | 41908 | 40586-42430 | 140 | 639566 | 5 | 15.3x SPREAD>3x |
+| e7j_default_other_resource_cold | 1 | 3918 | 2595-5951 | 2595 | 5951 | 5 | 1.5x ok |
+| e7j_default_other_resource_warm | 279 | 2635 | 2555-2715 | 2164 | 32711 | 5 | 12.4x SPREAD>3x |
+
+KV rows (rep 1):
+  e7_config: engine=jtl0 arm=default horizon=8448 caps { key_state_window=0 max_key_state_bytes_per_rule=0 max_keys_per_rule=16 max_fallback_scan_steps_per_rule=1000000 max_horizon=8448 max_window=1024 max_state_bytes_per_rule=262144 max_state_bytes_total=2097152 max_field_pool_bytes=811008 key_materialization=Lazy window_repr=Aggregate build_direction=SpanBounded } load_key_state_reserve=0 key_state_rules=0 key_state_disarmed=1 fallback_armed=1 fallback_disarmed=0 scan_charge_refused=0
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_bytes: engine=jtl0 arm=default rss_kib=6232 state_bytes_predicted=0 state_bytes_measured=0 state_bytes_held=576 key_table_bytes=3616 key_state_bytes=0 key_state_reserve_bytes=0 monitor_measured_state_bytes=576 monitor_key_table_bytes=3616 keys_live=16 keys_over_cap=1 distinct_keys=0 store_len=8185 intern_entries=0 intern_bytes=0 store_field_pool_bytes=785760 store_approx_bytes=1178640
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_counters: engine=jtl0 arm=default key_table_bytes=3616 key_table_bytes_peak=3616 max_key_table_bytes=1048576 key_table_bytes_over_ceiling=0 slot_index_probes=10657 slot_index_probe_steps=18239 slot_index_probe_len_max=5 route_probes=8185 route_probe_steps=18325 route_probe_len_max=5 kind_name_lookups=0 kind_name_probe_steps=0 kind_name_probe_len_max=0 carrier_slots_reset=0 carrier_slots_revalidated=0 resident_carriers_kept=0 denial_payload_bytes=1547652 denial_payload_bytes_max=429 payload_oversize=0 store_content_bytes=1178640 store_field_pool_bytes=785760 store_capacity_retained_bytes=1179648 store_time_index_bytes=0 content_over_charged=1.50 capacity_over_content=1.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_fed_extra_cold: engine=jtl0 n=8 median_ns=2545 decision_steps=59.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=29.00 fallback_answers=1.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_fed_extra_warm: engine=jtl0 n=2232 median_ns=218659 decision_steps=7608.99 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=3803.50 fallback_answers=1.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.99 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_hot_cold: engine=jtl0 n=5 median_ns=3026 decision_steps=2.60 rebuild_events=29.00 partition_rebuilds=1.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=58.00 replay_own_events=0.80 fold_charges=0.80 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_hot_warm: engine=jtl0 n=1395 median_ns=572 decision_steps=1.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.00 fallback_probes=0.00 fallback_answers=0.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_never_seen_cold: engine=jtl0 n=24 median_ns=1843 decision_steps=32.42 rebuild_events=13.29 partition_rebuilds=0.46 dir_probes=0.00 dir_reposts=0 fallback_scans=0.54 fallback_probes=15.71 fallback_answers=0.54 keys_over_cap=0.04 uncert_key_cap=0.00 replay_positions_examined=26.58 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_never_seen_warm: engine=jtl0 n=6696 median_ns=41858 decision_steps=4499.80 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=0.54 fallback_probes=2249.40 fallback_answers=0.54 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=0.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_other_resource_cold: engine=jtl0 n=1 median_ns=5951 decision_steps=60.00 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=29.00 fallback_answers=1.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=1.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_default_other_resource_warm: engine=jtl0 n=279 median_ns=2715 decision_steps=60.47 rebuild_events=0.00 partition_rebuilds=0.00 dir_probes=0.00 dir_reposts=0 fallback_scans=1.00 fallback_probes=29.23 fallback_answers=1.00 keys_over_cap=0.00 uncert_key_cap=0.00 replay_positions_examined=0.00 replay_own_events=0.00 fold_charges=1.00 directory_postings_used=0.00
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_ingest: engine=jtl0 arm=default events=8185 rounds=280 cuts=0 append_ns_per_event=186 commit_ns_per_event=75 retention_ns_per_event=0 ingest_ns_per_event=262 ingest_including_construction_ns_per_event=287 key_state_dir_reposts=0 repost_postings_per_event=0.000 repost_postings_per_cut=0
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_value_charge: engine=jtl0 arm=default max_value_bytes(declared)=8192 store_value_bytes(content)=392880 store_value_bytes_peak=392880 store_value_bytes_max=16 store_value_refusals=0 store_charged_bytes(slots+content)=1178640 store_charged_ceiling_bytes(caps_afford)=555810816 content_over_charged=0.333 charged_over_ceiling=0.0021
+    (reps: ['n', 'n', 'n', 'n', 'n'])
+  e7j_verdicts: engine=jtl0 arm=default asks=10640 deny=3618 uncert=0 allow=7022
+    (reps: ['n', 'n', 'n', 'n', 'n'])
