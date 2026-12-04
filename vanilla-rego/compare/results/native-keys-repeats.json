@@ -1,0 +1,155 @@
+[
+  {
+    "round": 1,
+    "configuration": "system",
+    "started_unix": 1796425681.8609328,
+    "completed_unix": 1796425693.0025058,
+    "load_before": [
+      2.3447265625,
+      2.03564453125,
+      1.6435546875
+    ],
+    "load_after": [
+      2.630859375,
+      2.115234375,
+      1.67626953125
+    ],
+    "result": "native-keys-repeat-1-system.txt"
+  },
+  {
+    "round": 1,
+    "configuration": "tracked",
+    "started_unix": 1796425693.0025318,
+    "completed_unix": 1796425705.4692323,
+    "load_before": [
+      2.630859375,
+      2.115234375,
+      1.67626953125
+    ],
+    "load_after": [
+      2.76806640625,
+      2.16162109375,
+      1.6962890625
+    ],
+    "result": "native-keys-repeat-1-tracked.txt"
+  },
+  {
+    "round": 1,
+    "configuration": "budgeted",
+    "started_unix": 1796425705.4692588,
+    "completed_unix": 1796425718.3863535,
+    "load_before": [
+      2.76806640625,
+      2.16162109375,
+      1.6962890625
+    ],
+    "load_after": [
+      3.0283203125,
+      2.25146484375,
+      1.73388671875
+    ],
+    "result": "native-keys-repeat-1-budgeted.txt"
+  },
+  {
+    "round": 2,
+    "configuration": "tracked",
+    "started_unix": 1796425718.3863811,
+    "completed_unix": 1796425730.5938241,
+    "load_before": [
+      3.0283203125,
+      2.25146484375,
+      1.73388671875
+    ],
+    "load_after": [
+      3.50439453125,
+      2.37646484375,
+      1.77978515625
+    ],
+    "result": "native-keys-repeat-2-tracked.txt"
+  },
+  {
+    "round": 2,
+    "configuration": "budgeted",
+    "started_unix": 1796425730.5938778,
+    "completed_unix": 1796425743.3755403,
+    "load_before": [
+      3.50439453125,
+      2.37646484375,
+      1.77978515625
+    ],
+    "load_after": [
+      3.38671875,
+      2.4072265625,
+      1.80029296875
+    ],
+    "result": "native-keys-repeat-2-budgeted.txt"
+  },
+  {
+    "round": 2,
+    "configuration": "system",
+    "started_unix": 1796425743.375567,
+    "completed_unix": 1796425754.5886931,
+    "load_before": [
+      3.38671875,
+      2.4072265625,
+      1.80029296875
+    ],
+    "load_after": [
+      3.40087890625,
+      2.44384765625,
+      1.8193359375
+    ],
+    "result": "native-keys-repeat-2-system.txt"
+  },
+  {
+    "round": 3,
+    "configuration": "budgeted",
+    "started_unix": 1796425754.5887604,
+    "completed_unix": 1796425767.543955,
+    "load_before": [
+      3.40087890625,
+      2.44384765625,
+      1.8193359375
+    ],
+    "load_after": [
+      3.26513671875,
+      2.44580078125,
+      1.82666015625
+    ],
+    "result": "native-keys-repeat-3-budgeted.txt"
+  },
+  {
+    "round": 3,
+    "configuration": "system",
+    "started_unix": 1796425767.5439918,
+    "completed_unix": 1796425778.7611582,
+    "load_before": [
+      3.26513671875,
+      2.44580078125,
+      1.82666015625
+    ],
+    "load_after": [
+      3.46484375,
+      2.53662109375,
+      1.86669921875
+    ],
+    "result": "native-keys-repeat-3-system.txt"
+  },
+  {
+    "round": 3,
+    "configuration": "tracked",
+    "started_unix": 1796425778.7611828,
+    "completed_unix": 1796425791.0294635,
+    "load_before": [
+      3.46484375,
+      2.53662109375,
+      1.86669921875
+    ],
+    "load_after": [
+      3.62744140625,
+      2.6015625,
+      1.8955078125
+    ],
+    "result": "native-keys-repeat-3-tracked.txt"
+  }
+]

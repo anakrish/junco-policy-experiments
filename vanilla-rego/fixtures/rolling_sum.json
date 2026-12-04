@@ -1,0 +1,24 @@
+{
+  "description": "Transfer requests require positive amount and fresh completed amounts plus candidate <=100 for (partition,account). Only trusted successful positive transfer_response amounts are recorded; requests are not reservations. Integer seconds are monotonic.",
+  "policy": "rolling_sum.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":0,"amount":100},"allowed":true},
+    {"event":{"kind":"transfer_response","partition":"p","account":"a","ts":1,"amount":90,"success":false},"allowed":true},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":2,"amount":100},"allowed":true},
+    {"event":{"kind":"transfer_response","partition":"p","account":"a","ts":3,"amount":60,"success":true},"allowed":true},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":4,"amount":40},"allowed":true},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":5,"amount":41},"allowed":false},
+    {"event":{"kind":"transfer_response","partition":"p","account":"a","ts":6,"amount":40,"success":true},"allowed":true},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":7,"amount":1},"allowed":false},
+    {"event":{"kind":"transfer_request","partition":"p","account":"b","ts":8,"amount":100},"allowed":true},
+    {"event":{"kind":"transfer_request","partition":"q","account":"a","ts":9,"amount":100},"allowed":true},
+    {"event":{"kind":"transfer_response","partition":"p","account":"a","ts":10,"amount":200,"success":false},"allowed":true},
+    {"event":{"kind":"heartbeat","ts":11},"allowed":true},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":3603,"amount":1},"allowed":false},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":3604,"amount":60},"allowed":true},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":3606,"amount":61},"allowed":false},
+    {"event":{"kind":"transfer_request","partition":"p","account":"a","ts":3607,"amount":100},"allowed":true}
+  ],
+  "final_state": {}
+}

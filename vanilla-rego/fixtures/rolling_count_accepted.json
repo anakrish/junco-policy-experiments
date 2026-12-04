@@ -1,0 +1,18 @@
+{
+  "description": "Accepted mode does not count rejected attempts. This is a true rolling window, not a calendar bucket: old timestamps expire individually, and age exactly 3600 still counts.",
+  "policy": "rolling_count.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":0},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":1},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":2},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3},"allowed":false},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3600},"allowed":false},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3601},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3602},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3603},"allowed":true}
+  ],
+  "final_state_entries": [
+    [["p","alice"], {"partition":"p","user":"alice","timestamps":[3601,3602,3603]}]
+  ]
+}

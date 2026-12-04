@@ -1,0 +1,1031 @@
+{
+  "suite_sha256": "612125a3765ad9318e237c127bbe738a7d40b39b57bb3739e73c32e8a55bc3f6",
+  "order": [
+    "junco",
+    "rego"
+  ],
+  "measured_at": "2026-12-04T21:37:54.458487+00:00",
+  "criterion_arguments": [
+    "--noplot"
+  ],
+  "configuration": {
+    "junco": {
+      "allocator": "system"
+    },
+    "rego": {
+      "allocator": "regorus-mimalloc",
+      "evaluation_limits": {
+        "instructions": 10000,
+        "memory_bytes": 65536,
+        "timer_check_interval": 16,
+        "wall_time": {
+          "nanos": 5000000,
+          "secs": 0
+        }
+      }
+    }
+  },
+  "junco_rev": "726f1c7ed62ace3c3cf062807bb253d93d7dc05e",
+  "regorus_rev": "159f9143dde28a3856dd18f12765a0c75e06d355",
+  "rows": [
+    {
+      "benchmark": "full_replay/audit/frozen/keys-1/8000",
+      "operations": 8040,
+      "junco_ns_per_operation": 114.01394678642745,
+      "rego_ns_per_operation": 3789.758215865119,
+      "rego_over_junco_time": 33.239426602467745,
+      "faster_engine": "Junco",
+      "speedup": 33.239426602467745,
+      "junco": {
+        "operations": 8040,
+        "ns_per_iteration": 916672.1321628768,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 914471.7438280641,
+          "upper_bound": 919292.2792077377
+        }
+      },
+      "rego": {
+        "operations": 8040,
+        "ns_per_iteration": 30469656.055555556,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 30355083.62666666,
+          "upper_bound": 30590084.88972222
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/frozen/keys-20/8000",
+      "operations": 8800,
+      "junco_ns_per_operation": 133.48010266633815,
+      "rego_ns_per_operation": 3881.1155625,
+      "rego_over_junco_time": 29.076360333657163,
+      "faster_engine": "Junco",
+      "speedup": 29.076360333657163,
+      "junco": {
+        "operations": 8800,
+        "ns_per_iteration": 1174624.9034637758,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1172884.9699110293,
+          "upper_bound": 1176508.001359915
+        }
+      },
+      "rego": {
+        "operations": 8800,
+        "ns_per_iteration": 34153816.95,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 34034478.42625,
+          "upper_bound": 34274826.34166667
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/growing/keys-1/500",
+      "operations": 500,
+      "junco_ns_per_operation": 171.05186079746164,
+      "rego_ns_per_operation": 3506.2825223338623,
+      "rego_over_junco_time": 20.498359421448015,
+      "faster_engine": "Junco",
+      "speedup": 20.498359421448015,
+      "junco": {
+        "operations": 500,
+        "ns_per_iteration": 85525.93039873082,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 85350.2710237604,
+          "upper_bound": 85712.44924079318
+        }
+      },
+      "rego": {
+        "operations": 500,
+        "ns_per_iteration": 1753141.2611669311,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1737453.2798773544,
+          "upper_bound": 1775381.4496573936
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/growing/keys-1/8000",
+      "operations": 8000,
+      "junco_ns_per_operation": 173.23788475013222,
+      "rego_ns_per_operation": 3511.3361416666667,
+      "rego_over_junco_time": 20.268869864875136,
+      "faster_engine": "Junco",
+      "speedup": 20.268869864875136,
+      "junco": {
+        "operations": 8000,
+        "ns_per_iteration": 1385903.0780010577,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1381486.5786247032,
+          "upper_bound": 1392025.1601474814
+        }
+      },
+      "rego": {
+        "operations": 8000,
+        "ns_per_iteration": 28090689.133333333,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 27999219.05527778,
+          "upper_bound": 28180624.139999997
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/growing/keys-20/500",
+      "operations": 500,
+      "junco_ns_per_operation": 3130.104394711793,
+      "rego_ns_per_operation": 3497.9292649391855,
+      "rego_over_junco_time": 1.1175120136084984,
+      "faster_engine": "Junco",
+      "speedup": 1.1175120136084984,
+      "junco": {
+        "operations": 500,
+        "ns_per_iteration": 1565052.1973558965,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1557740.0314456865,
+          "upper_bound": 1572225.2157492733
+        }
+      },
+      "rego": {
+        "operations": 500,
+        "ns_per_iteration": 1748964.6324695928,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1743439.3933778254,
+          "upper_bound": 1755254.793973124
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/growing/keys-20/8000",
+      "operations": 8000,
+      "junco_ns_per_operation": 47068.29084583333,
+      "rego_ns_per_operation": 3605.2995805555556,
+      "rego_over_junco_time": 0.07659720622455342,
+      "faster_engine": "Rego",
+      "speedup": 13.055306443793606,
+      "junco": {
+        "operations": 8000,
+        "ns_per_iteration": 376546326.76666665,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 373922392.59583336,
+          "upper_bound": 380100985.03666663
+        }
+      },
+      "rego": {
+        "operations": 8000,
+        "ns_per_iteration": 28842396.644444443,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 28760361.49388888,
+          "upper_bound": 28925322.45777777
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/witness/keys-1/gap-0/8000",
+      "operations": 8040,
+      "junco_ns_per_operation": 183.39891047582464,
+      "rego_ns_per_operation": 3557.344639303482,
+      "rego_over_junco_time": 19.396759937526486,
+      "faster_engine": "Junco",
+      "speedup": 19.396759937526486,
+      "junco": {
+        "operations": 8040,
+        "ns_per_iteration": 1474527.24022563,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1471440.2328685627,
+          "upper_bound": 1477298.5888409533
+        }
+      },
+      "rego": {
+        "operations": 8040,
+        "ns_per_iteration": 28601050.899999995,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 28471662.417499993,
+          "upper_bound": 28753120.970277783
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/witness/keys-1/gap-7999/8000",
+      "operations": 8040,
+      "junco_ns_per_operation": 173.1263886871828,
+      "rego_ns_per_operation": 3549.2495024875616,
+      "rego_over_junco_time": 20.500915714822657,
+      "faster_engine": "Junco",
+      "speedup": 20.500915714822657,
+      "junco": {
+        "operations": 8040,
+        "ns_per_iteration": 1391936.1650449499,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1384407.6574719648,
+          "upper_bound": 1399827.0466978592
+        }
+      },
+      "rego": {
+        "operations": 8040,
+        "ns_per_iteration": 28535965.999999996,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 28421014.77694445,
+          "upper_bound": 28654090.21583334
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/witness/keys-17/gap-0/8000",
+      "operations": 8680,
+      "junco_ns_per_operation": 7088.364850230415,
+      "rego_ns_per_operation": 3589.1324001536104,
+      "rego_over_junco_time": 0.5063413743491126,
+      "faster_engine": "Rego",
+      "speedup": 1.9749521778374746,
+      "junco": {
+        "operations": 8680,
+        "ns_per_iteration": 61527006.9,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 61289074.818333335,
+          "upper_bound": 61779578.50625
+        }
+      },
+      "rego": {
+        "operations": 8680,
+        "ns_per_iteration": 31153669.233333338,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 31086837.035833336,
+          "upper_bound": 31224716.583333332
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/audit/witness/keys-17/gap-7983/8000",
+      "operations": 8680,
+      "junco_ns_per_operation": 206.54217426552,
+      "rego_ns_per_operation": 3674.2865232974905,
+      "rego_over_junco_time": 17.78952185607389,
+      "faster_engine": "Junco",
+      "speedup": 17.78952185607389,
+      "junco": {
+        "operations": 8680,
+        "ns_per_iteration": 1792786.0726247136,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1788582.4612241334,
+          "upper_bound": 1797769.5437645384
+        }
+      },
+      "rego": {
+        "operations": 8680,
+        "ns_per_iteration": 31892807.022222217,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 31641636.169722218,
+          "upper_bound": 32189867.66888888
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/e7/append-all",
+      "operations": 18825,
+      "junco_ns_per_operation": 26782.13062948207,
+      "rego_ns_per_operation": 5426.440786188579,
+      "rego_over_junco_time": 0.20261423040835636,
+      "faster_engine": "Rego",
+      "speedup": 4.93548749258412,
+      "junco": {
+        "operations": 18825,
+        "ns_per_iteration": 504173609.1,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 502547948.7325,
+          "upper_bound": 505856759.6275
+        }
+      },
+      "rego": {
+        "operations": 18825,
+        "ns_per_iteration": 102152747.8,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 101733509.34416667,
+          "upper_bound": 102655523.7625
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/e7/append1",
+      "operations": 8465,
+      "junco_ns_per_operation": 53.90117929459125,
+      "rego_ns_per_operation": 6127.743945658594,
+      "rego_over_junco_time": 113.68478437490303,
+      "faster_engine": "Junco",
+      "speedup": 113.68478437490303,
+      "junco": {
+        "operations": 8465,
+        "ns_per_iteration": 456273.48272871494,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 454916.32711717434,
+          "upper_bound": 457701.2425514178
+        }
+      },
+      "rego": {
+        "operations": 8465,
+        "ns_per_iteration": 51871352.5,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 51732211.71541667,
+          "upper_bound": 52021009.551249996
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/e7/append7",
+      "operations": 10145,
+      "junco_ns_per_operation": 130.78191123734928,
+      "rego_ns_per_operation": 5983.832000985707,
+      "rego_over_junco_time": 45.754278587701336,
+      "faster_engine": "Junco",
+      "speedup": 45.754278587701336,
+      "junco": {
+        "operations": 10145,
+        "ns_per_iteration": 1326782.4895029084,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1323720.2991249326,
+          "upper_bound": 1329488.0278513879
+        }
+      },
+      "rego": {
+        "operations": 10145,
+        "ns_per_iteration": 60705975.65,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 60530401.77458333,
+          "upper_bound": 60888384.81791666
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/e7/snapshot",
+      "operations": 10425,
+      "junco_ns_per_operation": 59.79723417663844,
+      "rego_ns_per_operation": 5845.745982414069,
+      "rego_over_junco_time": 97.75947103416169,
+      "faster_engine": "Junco",
+      "speedup": 97.75947103416169,
+      "junco": {
+        "operations": 10425,
+        "ns_per_iteration": 623386.1662914557,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 622335.4823639076,
+          "upper_bound": 624404.3209726796
+        }
+      },
+      "rego": {
+        "operations": 10425,
+        "ns_per_iteration": 60941901.86666667,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 60759233.89625,
+          "upper_bound": 61130488.97041667
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/prior_edit/16",
+      "operations": 17,
+      "junco_ns_per_operation": 128.4409493950552,
+      "rego_ns_per_operation": 2945.470451064219,
+      "rego_over_junco_time": 22.93248737989798,
+      "faster_engine": "Junco",
+      "speedup": 22.93248737989798,
+      "junco": {
+        "operations": 17,
+        "ns_per_iteration": 2183.4961397159386,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 2179.979299888604,
+          "upper_bound": 2187.622940652412
+        }
+      },
+      "rego": {
+        "operations": 17,
+        "ns_per_iteration": 50072.997668091724,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 49925.15535489828,
+          "upper_bound": 50234.421590477126
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/prior_edit/16384",
+      "operations": 16385,
+      "junco_ns_per_operation": 123.1937015563015,
+      "rego_ns_per_operation": 2827.7515705421624,
+      "rego_over_junco_time": 22.95370246059077,
+      "faster_engine": "Junco",
+      "speedup": 22.95370246059077,
+      "junco": {
+        "operations": 16385,
+        "ns_per_iteration": 2018528.8,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 2009067.1092561698,
+          "upper_bound": 2032086.7330132136
+        }
+      },
+      "rego": {
+        "operations": 16385,
+        "ns_per_iteration": 46332709.483333334,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 46189590.00791667,
+          "upper_bound": 46478460.63583333
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/prior_edit/4096",
+      "operations": 4097,
+      "junco_ns_per_operation": 125.95225351877755,
+      "rego_ns_per_operation": 2817.3394299351826,
+      "rego_over_junco_time": 22.368313001364125,
+      "faster_engine": "Junco",
+      "speedup": 22.368313001364125,
+      "junco": {
+        "operations": 4097,
+        "ns_per_iteration": 516026.38266643166,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 511581.005004229,
+          "upper_bound": 520193.092163682
+        }
+      },
+      "rego": {
+        "operations": 4097,
+        "ns_per_iteration": 11542639.644444443,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 11506522.505138887,
+          "upper_bound": 11579642.273194447
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/prior_edit/8192",
+      "operations": 8193,
+      "junco_ns_per_operation": 123.99721011920057,
+      "rego_ns_per_operation": 2801.8948655356203,
+      "rego_over_junco_time": 22.596434733024335,
+      "faster_engine": "Junco",
+      "speedup": 22.596434733024335,
+      "junco": {
+        "operations": 8193,
+        "ns_per_iteration": 1015909.1425066103,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1010857.8231904883,
+          "upper_bound": 1021545.1054289383
+        }
+      },
+      "rego": {
+        "operations": 8193,
+        "ns_per_iteration": 22955924.633333337,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 22856451.51722223,
+          "upper_bound": 23057758.07277778
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/release_approval/16",
+      "operations": 17,
+      "junco_ns_per_operation": 136.85250204481974,
+      "rego_ns_per_operation": 3505.4533047740515,
+      "rego_over_junco_time": 25.61482802576749,
+      "faster_engine": "Junco",
+      "speedup": 25.61482802576749,
+      "junco": {
+        "operations": 17,
+        "ns_per_iteration": 2326.4925347619355,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 2309.8563137116353,
+          "upper_bound": 2341.6680917843646
+        }
+      },
+      "rego": {
+        "operations": 17,
+        "ns_per_iteration": 59592.70618115887,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 59343.20295186244,
+          "upper_bound": 59870.69518073182
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/release_approval/16384",
+      "operations": 16385,
+      "junco_ns_per_operation": 130.9209722125174,
+      "rego_ns_per_operation": 3177.532738276879,
+      "rego_over_junco_time": 24.270616728379853,
+      "faster_engine": "Junco",
+      "speedup": 24.270616728379853,
+      "junco": {
+        "operations": 16385,
+        "ns_per_iteration": 2145140.1297020977,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 2139173.427747038,
+          "upper_bound": 2151312.3553503663
+        }
+      },
+      "rego": {
+        "operations": 16385,
+        "ns_per_iteration": 52063873.916666664,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 51886259.907500006,
+          "upper_bound": 52241424.37958333
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/release_approval/4096",
+      "operations": 4097,
+      "junco_ns_per_operation": 129.35291824986254,
+      "rego_ns_per_operation": 3169.1952132997053,
+      "rego_over_junco_time": 24.500376614449305,
+      "faster_engine": "Junco",
+      "speedup": 24.500376614449305,
+      "junco": {
+        "operations": 4097,
+        "ns_per_iteration": 529958.9060696869,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 528614.2851334192,
+          "upper_bound": 531579.5908967034
+        }
+      },
+      "rego": {
+        "operations": 4097,
+        "ns_per_iteration": 12984192.788888892,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 12937451.952222226,
+          "upper_bound": 13030332.684166668
+        }
+      }
+    },
+    {
+      "benchmark": "full_replay/progress/release_approval/8192",
+      "operations": 8193,
+      "junco_ns_per_operation": 129.6338240528942,
+      "rego_ns_per_operation": 3141.1821649917947,
+      "rego_over_junco_time": 24.231192653162072,
+      "faster_engine": "Junco",
+      "speedup": 24.231192653162072,
+      "junco": {
+        "operations": 8193,
+        "ns_per_iteration": 1062089.9204653623,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 1057568.5837556692,
+          "upper_bound": 1067018.9512981665
+        }
+      },
+      "rego": {
+        "operations": 8193,
+        "ns_per_iteration": 25735705.477777775,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 25669657.147777777,
+          "upper_bound": 25806433.083611105
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/audit/frozen/keys-1/8000",
+      "operations": 40,
+      "junco_ns_per_operation": 97.21461042652561,
+      "rego_ns_per_operation": 3319.9297956027754,
+      "rego_over_junco_time": 34.15052306476056,
+      "faster_engine": "Junco",
+      "speedup": 34.15052306476056,
+      "junco": {
+        "operations": 40,
+        "ns_per_iteration": 3888.5844170610244,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 3884.5773140243878,
+          "upper_bound": 3892.7382602753833
+        }
+      },
+      "rego": {
+        "operations": 40,
+        "ns_per_iteration": 132797.191824111,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 131996.60460639617,
+          "upper_bound": 133531.7038349679
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/audit/frozen/keys-20/8000",
+      "operations": 800,
+      "junco_ns_per_operation": 314.82359276396966,
+      "rego_ns_per_operation": 3375.0810569804335,
+      "rego_over_junco_time": 10.72054679050311,
+      "faster_engine": "Junco",
+      "speedup": 10.72054679050311,
+      "junco": {
+        "operations": 800,
+        "ns_per_iteration": 251858.87421117575,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 251104.635520973,
+          "upper_bound": 252934.14559438988
+        }
+      },
+      "rego": {
+        "operations": 800,
+        "ns_per_iteration": 2700064.845584347,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 2684679.5846335557,
+          "upper_bound": 2715960.012174666
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/audit/witness/keys-1/gap-0/8000",
+      "operations": 40,
+      "junco_ns_per_operation": 100.38506451173035,
+      "rego_ns_per_operation": 3323.6984944634073,
+      "rego_over_junco_time": 33.10949204077088,
+      "faster_engine": "Junco",
+      "speedup": 33.10949204077088,
+      "junco": {
+        "operations": 40,
+        "ns_per_iteration": 4015.4025804692137,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 4004.279621869733,
+          "upper_bound": 4026.7346782315003
+        }
+      },
+      "rego": {
+        "operations": 40,
+        "ns_per_iteration": 132947.9397785363,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 132188.24146684905,
+          "upper_bound": 133615.8480893299
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/audit/witness/keys-1/gap-7999/8000",
+      "operations": 40,
+      "junco_ns_per_operation": 100.08624155930228,
+      "rego_ns_per_operation": 3321.996802865547,
+      "rego_over_junco_time": 33.191343296643076,
+      "faster_engine": "Junco",
+      "speedup": 33.191343296643076,
+      "junco": {
+        "operations": 40,
+        "ns_per_iteration": 4003.449662372091,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 3996.2544378486214,
+          "upper_bound": 4012.24094839612
+        }
+      },
+      "rego": {
+        "operations": 40,
+        "ns_per_iteration": 132879.8721146219,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 132260.14771415622,
+          "upper_bound": 133600.37107792028
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/audit/witness/keys-17/gap-0/8000",
+      "operations": 680,
+      "junco_ns_per_operation": 91082.37637254901,
+      "rego_ns_per_operation": 3366.4205058014745,
+      "rego_over_junco_time": 0.03696017429356474,
+      "faster_engine": "Rego",
+      "speedup": 27.05614946664668,
+      "junco": {
+        "operations": 680,
+        "ns_per_iteration": 61936015.93333333,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 61631612.516666666,
+          "upper_bound": 62248108.238749996
+        }
+      },
+      "rego": {
+        "operations": 680,
+        "ns_per_iteration": 2289165.9439450027,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 2274759.102466786,
+          "upper_bound": 2302039.913192516
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/audit/witness/keys-17/gap-7983/8000",
+      "operations": 680,
+      "junco_ns_per_operation": 302.9275482654963,
+      "rego_ns_per_operation": 3409.870686844807,
+      "rego_over_junco_time": 11.256390204090245,
+      "faster_engine": "Junco",
+      "speedup": 11.256390204090245,
+      "junco": {
+        "operations": 680,
+        "ns_per_iteration": 205990.73282053747,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 205266.73420000848,
+          "upper_bound": 206562.50196459176
+        }
+      },
+      "rego": {
+        "operations": 680,
+        "ns_per_iteration": 2318712.0670544687,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 2305620.3810460647,
+          "upper_bound": 2333486.547418605
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/e7/snapshot",
+      "operations": 8,
+      "junco_ns_per_operation": 80.06767576363383,
+      "rego_ns_per_operation": 4024.629480264649,
+      "rego_over_junco_time": 50.26534668179549,
+      "faster_engine": "Junco",
+      "speedup": 50.26534668179549,
+      "junco": {
+        "operations": 8,
+        "ns_per_iteration": 640.5414061090706,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 639.2227502553454,
+          "upper_bound": 641.980773821832
+        }
+      },
+      "rego": {
+        "operations": 8,
+        "ns_per_iteration": 32197.03584211719,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 32121.756592623504,
+          "upper_bound": 32291.09059210473
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/prior_edit/16",
+      "operations": 1,
+      "junco_ns_per_operation": 96.25854103014278,
+      "rego_ns_per_operation": 3566.4096716882927,
+      "rego_over_junco_time": 37.05031920826114,
+      "faster_engine": "Junco",
+      "speedup": 37.05031920826114,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 96.25854103014278,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 95.96016892657593,
+          "upper_bound": 96.6439423224043
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 3566.4096716882927,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 3544.0794754255876,
+          "upper_bound": 3584.3171478950953
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/prior_edit/16384",
+      "operations": 1,
+      "junco_ns_per_operation": 95.97872898080793,
+      "rego_ns_per_operation": 3525.497024236607,
+      "rego_over_junco_time": 36.732066174178776,
+      "faster_engine": "Junco",
+      "speedup": 36.732066174178776,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 95.97872898080793,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 95.79639112420433,
+          "upper_bound": 96.17107287067424
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 3525.497024236607,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 3514.744469472175,
+          "upper_bound": 3537.635510407728
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/prior_edit/4096",
+      "operations": 1,
+      "junco_ns_per_operation": 96.00570745033892,
+      "rego_ns_per_operation": 3549.775944512864,
+      "rego_over_junco_time": 36.97463451690166,
+      "faster_engine": "Junco",
+      "speedup": 36.97463451690166,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 96.00570745033892,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 95.88255554304831,
+          "upper_bound": 96.12170565990259
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 3549.775944512864,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 3539.160078896409,
+          "upper_bound": 3561.581179477967
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/prior_edit/8192",
+      "operations": 1,
+      "junco_ns_per_operation": 95.90536079781248,
+      "rego_ns_per_operation": 3579.0140407511153,
+      "rego_over_junco_time": 37.31818545885445,
+      "faster_engine": "Junco",
+      "speedup": 37.31818545885445,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 95.90536079781248,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 95.70222829945568,
+          "upper_bound": 96.15209235308643
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 3579.0140407511153,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 3554.745946313059,
+          "upper_bound": 3605.3579485058262
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/release_approval/16",
+      "operations": 1,
+      "junco_ns_per_operation": 97.52410967295891,
+      "rego_ns_per_operation": 4632.8026400223425,
+      "rego_over_junco_time": 47.50417774187491,
+      "faster_engine": "Junco",
+      "speedup": 47.50417774187491,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 97.52410967295891,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 97.38236628903722,
+          "upper_bound": 97.66836769164654
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 4632.8026400223425,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 4605.963531822385,
+          "upper_bound": 4670.606188122718
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/release_approval/16384",
+      "operations": 1,
+      "junco_ns_per_operation": 97.23306303857849,
+      "rego_ns_per_operation": 4628.817654371012,
+      "rego_over_junco_time": 47.60538760909412,
+      "faster_engine": "Junco",
+      "speedup": 47.60538760909412,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 97.23306303857849,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 97.03643205370054,
+          "upper_bound": 97.49599276217785
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 4628.817654371012,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 4601.171561409423,
+          "upper_bound": 4661.915272630777
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/release_approval/4096",
+      "operations": 1,
+      "junco_ns_per_operation": 97.00348238067423,
+      "rego_ns_per_operation": 4758.034325947737,
+      "rego_over_junco_time": 49.05013932670595,
+      "faster_engine": "Junco",
+      "speedup": 49.05013932670595,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 97.00348238067423,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 96.89722139529756,
+          "upper_bound": 97.13132182491013
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 4758.034325947737,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 4629.905738068569,
+          "upper_bound": 4984.540837389665
+        }
+      }
+    },
+    {
+      "benchmark": "snapshot_query/progress/release_approval/8192",
+      "operations": 1,
+      "junco_ns_per_operation": 97.62614384746824,
+      "rego_ns_per_operation": 4709.995632114156,
+      "rego_over_junco_time": 48.245228649746586,
+      "faster_engine": "Junco",
+      "speedup": 48.245228649746586,
+      "junco": {
+        "operations": 1,
+        "ns_per_iteration": 97.62614384746824,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 97.42752945988167,
+          "upper_bound": 97.8546551480973
+        }
+      },
+      "rego": {
+        "operations": 1,
+        "ns_per_iteration": 4709.995632114156,
+        "confidence_interval_ns": {
+          "confidence_level": 0.95,
+          "lower_bound": 4682.227105752301,
+          "upper_bound": 4740.0872705299735
+        }
+      }
+    }
+  ]
+}

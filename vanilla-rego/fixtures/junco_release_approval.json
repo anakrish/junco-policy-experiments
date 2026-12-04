@@ -1,0 +1,33 @@
+{
+  "description": "Remove encodes approval. Require Edit then another actor's approval since the latest resource-local Edit. Retain two distinct approvers, never just the latest.",
+  "policy": "junco_release_approval.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"remove","actor":"bob","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"edit","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"remove","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"remove","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"release","actor":"bob","resource":"r"},"allowed":true},
+    {"event":{"kind":"edit","actor":"carol","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"remove","actor":"bob","resource":"r"},"allowed":true},
+    {"event":{"kind":"remove","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"remove","actor":"carol","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"bob","resource":"r"},"allowed":true},
+    {"event":{"kind":"edit","actor":"alice","resource":"x"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"bob","resource":"x"},"allowed":false},
+    {"event":{"kind":"edit","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"carol","resource":"r"},"allowed":false},
+    {"event":{"kind":"remove","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"release","actor":"bob","resource":"r"},"allowed":true}
+  ],
+  "final_state":{
+    "r":{"edited":true,"approvers":["alice"]},
+    "x":{"edited":true,"approvers":[]}
+  }
+}

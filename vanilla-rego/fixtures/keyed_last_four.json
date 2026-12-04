@@ -1,0 +1,37 @@
+{
+  "description": "E7 unwindowed B: feed appends history, ask evaluates only; native (who,where) array keys preserve value types and tuple boundaries. Unrelated events never age own feeds.",
+  "policy": "keyed_last_four.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"ask","who":1,"where":1},"allowed":true},
+    {"event":{"kind":"feed","who":1,"where":1,"n":1},"allowed":true},
+    {"event":{"kind":"ask","who":1,"where":1},"allowed":false},
+    {"event":{"kind":"ask","who":2,"where":1},"allowed":true},
+    {"event":{"kind":"ask","who":1,"where":2},"allowed":true},
+    {"event":{"kind":"ask","who":"1","where":1},"allowed":true},
+    {"event":{"kind":"feed","who":2,"where":1,"n":0},"allowed":true},
+    {"event":{"kind":"feed","who":1,"where":2,"n":0},"allowed":true},
+    {"event":{"kind":"feed","who":2,"where":1,"n":0},"allowed":true},
+    {"event":{"kind":"feed","who":1,"where":2,"n":0},"allowed":true},
+    {"event":{"kind":"feed","who":2,"where":1,"n":0},"allowed":true},
+    {"event":{"kind":"ask","who":1,"where":1},"allowed":false},
+    {"event":{"kind":"feed","who":1,"where":1,"n":0},"allowed":true},
+    {"event":{"kind":"feed","who":1,"where":1,"n":0},"allowed":true},
+    {"event":{"kind":"feed","who":1,"where":1,"n":0},"allowed":true},
+    {"event":{"kind":"ask","who":1,"where":1},"allowed":false},
+    {"event":{"kind":"ask","who":1,"where":1},"allowed":false},
+    {"event":{"kind":"feed","who":1,"where":1,"n":0},"allowed":true},
+    {"event":{"kind":"ask","who":1,"where":1},"allowed":true},
+    {"event":{"kind":"feed","who":1,"where":1,"n":1},"allowed":true},
+    {"event":{"kind":"ask","who":1,"where":1},"allowed":false},
+    {"event":{"kind":"feed","who":"a,b","where":"c","n":1},"allowed":true},
+    {"event":{"kind":"ask","who":"a","where":"b,c"},"allowed":true},
+    {"event":{"kind":"ask","who":"a,b","where":"c"},"allowed":false}
+  ],
+  "final_state_entries":[
+    [[1,1],[0,0,0,1]],
+    [[2,1],[0,0,0]],
+    [[1,2],[0,0]],
+    [["a,b","c"],[1]]
+  ]
+}

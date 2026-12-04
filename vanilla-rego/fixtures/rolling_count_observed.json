@@ -1,0 +1,19 @@
+{
+  "description": "At most three login_attempt events for (partition,user), including the candidate, in inclusive rolling [ts-3600,ts]. Observed history records denied attempts too, extending throttling; heartbeat prunes every partition in Rego.",
+  "policy": "rolling_count.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":0},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":1},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":2},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3},"allowed":false},
+    {"event":{"kind":"heartbeat","ts":4},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"q","user":"alice","ts":5},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"bob","ts":6},"allowed":true},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3600},"allowed":false},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":3601},"allowed":false},
+    {"event":{"kind":"login_attempt","partition":"p","user":"alice","ts":7202},"allowed":true},
+    {"event":{"kind":"heartbeat","ts":10803},"allowed":true}
+  ],
+  "final_state": {}
+}

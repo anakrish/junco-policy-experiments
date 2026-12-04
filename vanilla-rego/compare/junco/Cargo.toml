@@ -1,0 +1,29 @@
+[package]
+name = "vanilla-compare-junco"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98.1"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+vanilla-rego-compare = { path = ".." }
+junco-core = { git = "https://github.com/junco-org/junco-policy", rev = "726f1c7ed62ace3c3cf062807bb253d93d7dc05e", default-features = false, features = ["std"] }
+history-store = { git = "https://github.com/junco-org/junco-policy", rev = "726f1c7ed62ace3c3cf062807bb253d93d7dc05e", default-features = false, features = ["runtime", "std"] }
+history-semantics = { git = "https://github.com/junco-org/junco-policy", rev = "726f1c7ed62ace3c3cf062807bb253d93d7dc05e", default-features = false, features = ["runtime", "std", "cache"] }
+history-syntax = { git = "https://github.com/junco-org/junco-policy", rev = "726f1c7ed62ace3c3cf062807bb253d93d7dc05e", default-features = false, features = ["std"] }
+junco-policy = { git = "https://github.com/junco-org/junco-policy", rev = "726f1c7ed62ace3c3cf062807bb253d93d7dc05e" }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "matched"
+harness = false
+
+[profile.release]
+debug = false

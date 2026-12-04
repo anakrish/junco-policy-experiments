@@ -1,0 +1,24 @@
+{
+  "description": "At most two distinct users including a session_request candidate for (partition,resource). Trusted successful session_response records the latest qualifying timestamp for the complete (partition,resource,user) tuple; failures cannot overwrite it.",
+  "policy": "distinct_users.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event":{"kind":"session_request","partition":"p","resource":"a","user":"alice","ts":0},"allowed":true},
+    {"event":{"kind":"session_response","partition":"p","resource":"a","user":"alice","ts":1,"success":true},"allowed":true},
+    {"event":{"kind":"session_response","partition":"p","resource":"a","user":"bob","ts":2,"success":true},"allowed":true},
+    {"event":{"kind":"session_request","partition":"p","resource":"a","user":"alice","ts":3},"allowed":true},
+    {"event":{"kind":"session_request","partition":"p","resource":"a","user":"carol","ts":4},"allowed":false},
+    {"event":{"kind":"session_response","partition":"p","resource":"a","user":"alice","ts":5,"success":true},"allowed":true},
+    {"event":{"kind":"session_response","partition":"q","resource":"a","user":"carol","ts":6,"success":true},"allowed":true},
+    {"event":{"kind":"session_response","partition":"p","resource":"b","user":"carol","ts":7,"success":true},"allowed":true},
+    {"event":{"kind":"session_response","partition":"p","resource":"a","user":"bob","ts":8,"success":false},"allowed":true},
+    {"event":{"kind":"heartbeat","ts":9},"allowed":true},
+    {"event":{"kind":"session_request","partition":"p","resource":"a","user":"carol","ts":3602},"allowed":false},
+    {"event":{"kind":"session_request","partition":"p","resource":"a","user":"carol","ts":3603},"allowed":true},
+    {"event":{"kind":"session_response","partition":"p","resource":"a","user":"carol","ts":3604,"success":true},"allowed":true},
+    {"event":{"kind":"session_request","partition":"p","resource":"a","user":"bob","ts":3605},"allowed":false},
+    {"event":{"kind":"session_request","partition":"p","resource":"a","user":"bob","ts":3606},"allowed":true},
+    {"event":{"kind":"heartbeat","ts":7205},"allowed":true}
+  ],
+  "final_state": {}
+}

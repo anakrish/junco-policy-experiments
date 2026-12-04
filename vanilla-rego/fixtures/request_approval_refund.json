@@ -1,0 +1,32 @@
+{
+  "description": "Trusted request_response and subsequent successful approved approval_response establish fresh evidence for (partition,user,refund_id,amount). Only refund_request is gated. Successful refund_response consumes both witnesses with delete; failed completion does not. Rejected approval is not revocation. Each witness must independently be aged 0..3600.",
+  "policy": "request_approval_refund.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":0},"allowed":false},
+    {"event":{"kind":"approval_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":true,"approved":true,"ts":1},"allowed":true},
+    {"event":{"kind":"request_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":true,"ts":2},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":3},"allowed":false},
+    {"event":{"kind":"approval_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":true,"approved":false,"ts":4},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":5},"allowed":false},
+    {"event":{"kind":"approval_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":true,"approved":true,"ts":6},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":7},"allowed":true},
+    {"event":{"kind":"request_response","partition":"p","user":"alice","refund_id":"r","amount":99,"success":true,"ts":8},"allowed":true},
+    {"event":{"kind":"approval_response","partition":"p","user":"alice","refund_id":"r","amount":99,"success":true,"approved":true,"ts":9},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":10},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"other","amount":20,"ts":11},"allowed":false},
+    {"event":{"kind":"refund_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":false,"ts":12},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":13},"allowed":true},
+    {"event":{"kind":"refund_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":true,"ts":14},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":15},"allowed":false},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":99,"ts":16},"allowed":true},
+    {"event":{"kind":"refund_response","partition":"p","user":"alice","refund_id":"r","amount":99,"success":true,"ts":17},"allowed":true},
+    {"event":{"kind":"heartbeat","ts":18},"allowed":true},
+    {"event":{"kind":"request_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":true,"ts":20},"allowed":true},
+    {"event":{"kind":"approval_response","partition":"p","user":"alice","refund_id":"r","amount":20,"success":true,"approved":true,"ts":21},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":3620},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","refund_id":"r","amount":20,"ts":3621},"allowed":false},
+    {"event":{"kind":"heartbeat","ts":3622},"allowed":true}
+  ],
+  "final_state": {}
+}

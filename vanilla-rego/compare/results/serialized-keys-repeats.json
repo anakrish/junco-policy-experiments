@@ -1,0 +1,164 @@
+[
+  {
+    "round": 1,
+    "configuration": "system",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425879.503993,
+    "completed_unix": 1796425891.794031,
+    "load_before": [
+      1.7109375,
+      2.19970703125,
+      1.81640625
+    ],
+    "load_after": [
+      2.431640625,
+      2.34130859375,
+      1.8671875
+    ],
+    "result": "serialized-keys-repeat-1-system.txt"
+  },
+  {
+    "round": 1,
+    "configuration": "tracked",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425891.7940583,
+    "completed_unix": 1796425905.1259596,
+    "load_before": [
+      2.431640625,
+      2.34130859375,
+      1.8671875
+    ],
+    "load_after": [
+      4.01708984375,
+      2.68701171875,
+      1.98779296875
+    ],
+    "result": "serialized-keys-repeat-1-tracked.txt"
+  },
+  {
+    "round": 1,
+    "configuration": "budgeted",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425905.1260104,
+    "completed_unix": 1796425918.4918633,
+    "load_before": [
+      4.01708984375,
+      2.68701171875,
+      1.98779296875
+    ],
+    "load_after": [
+      4.18603515625,
+      2.79833984375,
+      2.0361328125
+    ],
+    "result": "serialized-keys-repeat-1-budgeted.txt"
+  },
+  {
+    "round": 2,
+    "configuration": "tracked",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425918.4918938,
+    "completed_unix": 1796425931.5359993,
+    "load_before": [
+      4.18603515625,
+      2.79833984375,
+      2.0361328125
+    ],
+    "load_after": [
+      4.09033203125,
+      2.82177734375,
+      2.0517578125
+    ],
+    "result": "serialized-keys-repeat-2-tracked.txt"
+  },
+  {
+    "round": 2,
+    "configuration": "budgeted",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425931.5361524,
+    "completed_unix": 1796425945.1454923,
+    "load_before": [
+      4.09033203125,
+      2.82177734375,
+      2.0517578125
+    ],
+    "load_after": [
+      3.76220703125,
+      2.8134765625,
+      2.0615234375
+    ],
+    "result": "serialized-keys-repeat-2-budgeted.txt"
+  },
+  {
+    "round": 2,
+    "configuration": "system",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425945.1455178,
+    "completed_unix": 1796425956.6656053,
+    "load_before": [
+      3.76220703125,
+      2.8134765625,
+      2.0615234375
+    ],
+    "load_after": [
+      3.41064453125,
+      2.76953125,
+      2.05517578125
+    ],
+    "result": "serialized-keys-repeat-2-system.txt"
+  },
+  {
+    "round": 3,
+    "configuration": "budgeted",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425956.6656363,
+    "completed_unix": 1796425969.738728,
+    "load_before": [
+      3.41064453125,
+      2.76953125,
+      2.05517578125
+    ],
+    "load_after": [
+      3.09130859375,
+      2.7314453125,
+      2.05419921875
+    ],
+    "result": "serialized-keys-repeat-3-budgeted.txt"
+  },
+  {
+    "round": 3,
+    "configuration": "system",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425969.738758,
+    "completed_unix": 1796425981.499072,
+    "load_before": [
+      3.09130859375,
+      2.7314453125,
+      2.05419921875
+    ],
+    "load_after": [
+      3.0712890625,
+      2.740234375,
+      2.064453125
+    ],
+    "result": "serialized-keys-repeat-3-system.txt"
+  },
+  {
+    "round": 3,
+    "configuration": "tracked",
+    "key_encoding": "json.marshal",
+    "started_unix": 1796425981.4991024,
+    "completed_unix": 1796425994.1873906,
+    "load_before": [
+      3.0712890625,
+      2.740234375,
+      2.064453125
+    ],
+    "load_after": [
+      2.75341796875,
+      2.6865234375,
+      2.0576171875
+    ],
+    "result": "serialized-keys-repeat-3-tracked.txt"
+  }
+]

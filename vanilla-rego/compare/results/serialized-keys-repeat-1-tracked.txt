@@ -1,0 +1,40 @@
+Key encoding: json.marshal
+Limits: disabled; tracking mimalloc; instruction ceiling usize::MAX
+Samples=3000000; elapsed=12.609653102s; 1ms_VM_timeouts=0
+Whole VM calls over 1ms: 1
+p50: wall<=2700ns; thread_CPU<=3300ns
+p99: wall<=5700ns; thread_CPU<=6900ns
+p99.9: wall<=30600ns; thread_CPU<=32700ns
+Maximum VM wall=1.881397ms; thread_CPU_envelope=1.882326ms; clock_overhead=1.663µs; index=2992111
+Slow event 4275: VM_wall=130.835µs; thread_CPU_envelope=131.76µs; clock_overhead=1.883µs
+Slow event 147455: VM_wall=177.131µs; thread_CPU_envelope=178.178µs; clock_overhead=2.335µs
+Slow event 154843: VM_wall=163.044µs; thread_CPU_envelope=164.643µs; clock_overhead=3.066µs
+Slow event 158415: VM_wall=167.142µs; thread_CPU_envelope=168.089µs; clock_overhead=2.005µs
+Slow event 173584: VM_wall=170.358µs; thread_CPU_envelope=171.286µs; clock_overhead=2.264µs
+Slow event 177292: VM_wall=132.427µs; thread_CPU_envelope=133.404µs; clock_overhead=1.974µs
+Slow event 179956: VM_wall=136.936µs; thread_CPU_envelope=137.861µs; clock_overhead=1.944µs
+Slow event 183156: VM_wall=121.708µs; thread_CPU_envelope=122.653µs; clock_overhead=1.933µs
+Slow event 196252: VM_wall=131.876µs; thread_CPU_envelope=132.883µs; clock_overhead=2.956µs
+Slow event 199977: VM_wall=262.491µs; thread_CPU_envelope=263.42µs; clock_overhead=1.793µs
+Slow event 203523: VM_wall=117.409µs; thread_CPU_envelope=118.374µs; clock_overhead=1.994µs
+Slow event 204461: VM_wall=158.587µs; thread_CPU_envelope=159.544µs; clock_overhead=2.064µs
+Slow event 222374: VM_wall=190.026µs; thread_CPU_envelope=190.962µs; clock_overhead=1.933µs
+Slow event 226117: VM_wall=232.805µs; thread_CPU_envelope=233.814µs; clock_overhead=2.084µs
+Slow event 247210: VM_wall=117.509µs; thread_CPU_envelope=118.415µs; clock_overhead=2.005µs
+Slow event 252322: VM_wall=222.175µs; thread_CPU_envelope=223.294µs; clock_overhead=2.214µs
+Slow event 263568: VM_wall=111.098µs; thread_CPU_envelope=112.012µs; clock_overhead=1.913µs
+Slow event 278740: VM_wall=179.115µs; thread_CPU_envelope=180.152µs; clock_overhead=2.133µs
+Slow event 279797: VM_wall=128.36µs; thread_CPU_envelope=129.356µs; clock_overhead=2.034µs
+Slow event 331466: VM_wall=159.808µs; thread_CPU_envelope=160.895µs; clock_overhead=2.285µs
+Slow event 333251: VM_wall=122.258µs; thread_CPU_envelope=123.164µs; clock_overhead=1.954µs
+Slow event 358151: VM_wall=162.433µs; thread_CPU_envelope=163.41µs; clock_overhead=2.114µs
+Slow event 384424: VM_wall=195.977µs; thread_CPU_envelope=197.035µs; clock_overhead=2.214µs
+Slow event 419512: VM_wall=111.538µs; thread_CPU_envelope=112.454µs; clock_overhead=1.944µs
+Slow event 437184: VM_wall=403.615µs; thread_CPU_envelope=404.639µs; clock_overhead=2.033µs
+Slow event 440840: VM_wall=138.89µs; thread_CPU_envelope=139.836µs; clock_overhead=2.033µs
+Slow event 463429: VM_wall=189.354µs; thread_CPU_envelope=190.331µs; clock_overhead=2.124µs
+Slow event 478465: VM_wall=118.361µs; thread_CPU_envelope=119.317µs; clock_overhead=1.953µs
+Slow event 505352: VM_wall=139.491µs; thread_CPU_envelope=140.427µs; clock_overhead=1.953µs
+Slow event 516129: VM_wall=241.14µs; thread_CPU_envelope=242.671µs; clock_overhead=3.347µs
+Slow event 612662: VM_wall=120.285µs; thread_CPU_envelope=121.18µs; clock_overhead=1.883µs
+Slow event 678383: VM_wall=190.281µs; thread_CPU_envelope=191.79µs; clock_overhead=3.267µs

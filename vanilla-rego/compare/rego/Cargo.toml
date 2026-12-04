@@ -1,0 +1,26 @@
+[package]
+name = "vanilla-compare-rego"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98.1"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+vanilla-rego-compare = { path = ".." }
+vanilla-rego = { path = "../.." }
+regorus = { git = "https://github.com/microsoft/regorus", rev = "159f9143dde28a3856dd18f12765a0c75e06d355", default-features = false, features = ["std", "arc", "rvm", "mimalloc", "allocator-memory-limits"] }
+serde_json = "1"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "matched"
+harness = false
+
+[profile.release]
+debug = false

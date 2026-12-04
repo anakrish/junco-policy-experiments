@@ -1,5 +1,24 @@
 # [junco-policy](https://github.com/junco-org/junco-policy) experiments
 
+## Vanilla Rego temporal policies
+
+[`vanilla-rego/`](vanilla-rego/) uses a retained Regorus RVM instance and a
+policy-agnostic state harness. Ordinary Rego rules return denials, keyed state
+replacements, and deletions. Its Criterion end-to-end replay benchmarks include
+input preparation, RVM evaluation, and state maintenance.
+The [matched comparison suite](vanilla-rego/compare/) runs Junco and RVM over
+shared traces borrowed from Junco's progress benchmarks and the local cache
+audit/E7 scenarios.
+
+Across 37 matched cases, Junco won 33 (1.11x-115.50x faster) and RVM won four
+(2.20x-26.60x faster). Junco usually delivers sub-microsecond queries but shows
+workload-dependent performance cliffs; RVM's query averages remain within a few
+microseconds across this suite. The highest case-average snapshot query times
+were 89.247 us for Junco and 4.650 us for RVM, on different cases, not worst
+individual calls.
+
+See the [Rego examples, reproduction commands, and full results](vanilla-rego/README.md).
+
 ## Independent temporal engine: jtl0
 
 [`jtl0/`](jtl0/) contains the bounded, dependency-free temporal policy engine, its tests,

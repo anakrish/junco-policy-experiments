@@ -1,0 +1,12 @@
+{
+  "description": "Accepted history intentionally differs: a denied event does not become the predecessor. An allowed access does become the predecessor, so a second access requires another login.",
+  "policy": "previous_login.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"login_response","partition":"p","user":"alice","ts":10,"success":true},"allowed":true},
+    {"event":{"kind":"access_request","partition":"q","user":"alice","ts":11},"allowed":false},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":12},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":13},"allowed":false}
+  ],
+  "final_state": {"previous":{"kind":"access_request","partition":"p","user":"alice","ts":12}}
+}

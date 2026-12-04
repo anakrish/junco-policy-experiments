@@ -1,0 +1,18 @@
+{
+  "description": "Trusted successful login_response observations authorize access_request for exactly (partition,user). Integer ts is monotonic seconds; both window endpoints are inclusive. Failed logins and unrelated events do not erase qualifying evidence.",
+  "policy": "recent_login.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event": {"kind":"access_request","partition":"p","user":"alice","ts":0}, "allowed":false},
+    {"event": {"kind":"login_response","partition":"p","user":"alice","ts":1,"success":false}, "allowed":true},
+    {"event": {"kind":"access_request","partition":"p","user":"alice","ts":2}, "allowed":false},
+    {"event": {"kind":"login_response","partition":"p","user":"alice","ts":10,"success":true}, "allowed":true},
+    {"event": {"kind":"access_request","partition":"q","user":"alice","ts":11}, "allowed":false},
+    {"event": {"kind":"access_request","partition":"p","user":"bob","ts":12}, "allowed":false},
+    {"event": {"kind":"heartbeat","ts":13}, "allowed":true},
+    {"event": {"kind":"access_request","partition":"p","user":"alice","ts":3610}, "allowed":true},
+    {"event": {"kind":"login_response","partition":"p","user":"alice","ts":3610,"success":false}, "allowed":true},
+    {"event": {"kind":"access_request","partition":"p","user":"alice","ts":3611}, "allowed":false}
+  ],
+  "final_state": {}
+}

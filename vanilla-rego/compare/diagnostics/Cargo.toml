@@ -1,0 +1,19 @@
+[package]
+name = "rvm-latency-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[features]
+default = ["tracking-mimalloc"]
+tracking-mimalloc = ["regorus/mimalloc", "regorus/allocator-memory-limits"]
+
+[dependencies]
+regorus = { git = "https://github.com/microsoft/regorus", rev = "159f9143dde28a3856dd18f12765a0c75e06d355", default-features = false, features = ["std", "arc", "rvm"] }
+
+[[bin]]
+name = "rvm-latency-probe"
+path = "latency.rs"

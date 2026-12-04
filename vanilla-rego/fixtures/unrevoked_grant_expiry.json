@@ -1,0 +1,13 @@
+{
+  "description": "A grant is usable at age exactly 3600. An unrelated heartbeat at age 3601 reclaims its inactive top-level key. The later denied access cannot mutate accepted history, so final_state verifies heartbeat cleanup.",
+  "policy": "unrevoked_grant.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","resource":"a","ts":0,"success":true},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":3600},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":3601},"allowed":false},
+    {"event":{"kind":"heartbeat","ts":3601},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":3602},"allowed":false}
+  ],
+  "final_state": {}
+}

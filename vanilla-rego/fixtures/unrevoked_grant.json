@@ -1,0 +1,21 @@
+{
+  "description": "Successful trusted grant_response/revoke_response establish and revoke grants for the complete (partition,user,resource) tuple. Grants must also be aged 0..3600 seconds inclusive; every event reclaims expired keys in Rego. Revoking one resource preserves others.",
+  "policy": "unrevoked_grant.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":0},"allowed":false},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","resource":"a","ts":1,"success":true},"allowed":true},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","resource":"b","ts":2,"success":true},"allowed":true},
+    {"event":{"kind":"revoke_response","partition":"p","user":"alice","resource":"a","ts":3,"success":false},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":4},"allowed":true},
+    {"event":{"kind":"access_request","partition":"q","user":"alice","resource":"a","ts":5},"allowed":false},
+    {"event":{"kind":"access_request","partition":"p","user":"bob","resource":"a","ts":5},"allowed":false},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"c","ts":5},"allowed":false},
+    {"event":{"kind":"heartbeat","ts":5},"allowed":true},
+    {"event":{"kind":"revoke_response","partition":"p","user":"alice","resource":"a","ts":6,"success":true},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":7},"allowed":false},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"b","ts":3602},"allowed":true},
+    {"event":{"kind":"revoke_response","partition":"p","user":"alice","resource":"b","ts":3603,"success":true},"allowed":true}
+  ],
+  "final_state": {}
+}

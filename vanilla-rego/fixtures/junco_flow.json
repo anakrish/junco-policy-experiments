@@ -1,0 +1,29 @@
+{
+  "description": "Observed CaMeL audit mode. Lowercase labels: untrusted->sink and private->peer. Both read/receive taint a principal-local handle; only matching-label declassification clears it.",
+  "policy": "junco_flow.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"sink"},"allowed":true},
+    {"event":{"kind":"read","actor":"alice","handle":"v","label":"untrusted"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"sink"},"allowed":false},
+    {"event":{"kind":"contact","actor":"bob","handle":"v","label":"sink"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"w","label":"sink"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"peer"},"allowed":true},
+    {"event":{"kind":"receive","actor":"alice","handle":"v","label":"private"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"peer"},"allowed":false},
+    {"event":{"kind":"declassify","actor":"bob","handle":"v","label":"untrusted"},"allowed":true},
+    {"event":{"kind":"declassify","actor":"alice","handle":"w","label":"untrusted"},"allowed":true},
+    {"event":{"kind":"declassify","actor":"alice","handle":"v","label":"public"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"sink"},"allowed":false},
+    {"event":{"kind":"declassify","actor":"alice","handle":"v","label":"untrusted"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"sink"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"peer"},"allowed":false},
+    {"event":{"kind":"declassify","actor":"alice","handle":"v","label":"private"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"peer"},"allowed":true},
+    {"event":{"kind":"receive","actor":"alice","handle":"v","label":"untrusted"},"allowed":true},
+    {"event":{"kind":"read","actor":"alice","handle":"v","label":"public"},"allowed":true},
+    {"event":{"kind":"contact","actor":"alice","handle":"v","label":"sink"},"allowed":false},
+    {"event":{"kind":"declassify","actor":"alice","handle":"v","label":"untrusted"},"allowed":true}
+  ],
+  "final_state":{}
+}

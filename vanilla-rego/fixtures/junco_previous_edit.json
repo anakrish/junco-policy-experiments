@@ -1,0 +1,21 @@
+{
+  "description": "validator.rs GLOBAL immediately-previous committed edit, not any earlier or resource-local edit. Denied releases do not commit.",
+  "policy": "junco_previous_edit.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"edit","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"bob","resource":"r"},"allowed":false},
+    {"event":{"kind":"release","actor":"alice","resource":"other"},"allowed":false},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"edit","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"read","actor":"bob","resource":"other"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"edit","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"edit","actor":"bob","resource":"other"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"release","actor":"bob","resource":"other"},"allowed":true}
+  ],
+  "final_state":{"previous":{"kind":"release","actor":"bob","resource":"other"}}
+}

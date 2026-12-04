@@ -1,0 +1,18 @@
+{
+  "description": "progress.rs earlier-edit witness persists across arbitrary events, removes and releases; both actor and resource must match.",
+  "policy": "junco_ever_edited.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":false},
+    {"event":{"kind":"edit","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"read","actor":"bob","resource":"x"},"allowed":true},
+    {"event":{"kind":"release","actor":"bob","resource":"r"},"allowed":false},
+    {"event":{"kind":"release","actor":"alice","resource":"x"},"allowed":false},
+    {"event":{"kind":"remove","actor":"bob","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"release","actor":"alice","resource":"r"},"allowed":true},
+    {"event":{"kind":"edit","actor":"bob","resource":"x"},"allowed":true},
+    {"event":{"kind":"release","actor":"bob","resource":"x"},"allowed":true},
+    {"event":{"kind":"release","actor":"bob","resource":"r"},"allowed":false}
+  ]
+}

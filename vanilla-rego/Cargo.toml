@@ -1,0 +1,24 @@
+[package]
+name = "vanilla-rego"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+regorus = { git = "https://github.com/microsoft/regorus", rev = "159f9143dde28a3856dd18f12765a0c75e06d355", default-features = false, features = ["std", "arc", "rvm", "mimalloc", "allocator-memory-limits"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "temporal"
+harness = false
+
+[profile.release]
+debug = false

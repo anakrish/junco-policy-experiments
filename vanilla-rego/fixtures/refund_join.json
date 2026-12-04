@@ -1,0 +1,31 @@
+{
+  "description": "Refund amount must equal Grant response.output.amount AND Charge response.input.amount for exactly (partition,user,account,amount). These are independent fresh successful witnesses, in either order. Complete tuple keys preserve existential evidence for other amounts; input/output decoys verify direction. Timestamps are monotonic integer seconds.",
+  "policy": "refund_join.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":0},"allowed":false},
+    {"event":{"kind":"charge_response","partition":"p","user":"alice","account":"a","input":{"amount":20},"output":{"amount":777},"success":true,"ts":1},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":2},"allowed":false},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","account":"b","output":{"amount":20},"success":true,"ts":3},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":4},"allowed":false},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","account":"a","output":{"amount":20},"input":{"amount":777},"success":true,"ts":5},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":6},"allowed":true},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","account":"a","output":{"amount":99},"success":true,"ts":7},"allowed":true},
+    {"event":{"kind":"charge_response","partition":"p","user":"alice","account":"a","input":{"amount":99},"success":true,"ts":8},"allowed":true},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","account":"a","output":{"amount":20},"success":false,"ts":9},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":10},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":99,"ts":11},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"q","user":"alice","account":"a","amount":20,"ts":12},"allowed":false},
+    {"event":{"kind":"refund_request","partition":"p","user":"bob","account":"a","amount":20,"ts":13},"allowed":false},
+    {"event":{"kind":"heartbeat","ts":14},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":3601},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":3602},"allowed":false},
+    {"event":{"kind":"charge_response","partition":"p","user":"alice","account":"a","input":{"amount":20},"success":true,"ts":3603},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":3605},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":3606},"allowed":false},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","account":"a","output":{"amount":20},"success":true,"ts":3607},"allowed":true},
+    {"event":{"kind":"refund_request","partition":"p","user":"alice","account":"a","amount":20,"ts":3608},"allowed":true},
+    {"event":{"kind":"heartbeat","ts":7209},"allowed":true}
+  ],
+  "final_state": {}
+}

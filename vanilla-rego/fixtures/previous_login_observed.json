@@ -1,0 +1,22 @@
+{
+  "description": "Observed history advances on every event, including denied requests and unrelated events. The immediate predecessor must be a successful login for the same (partition,user), aged 0..3600 seconds.",
+  "policy": "previous_login.rego",
+  "history_mode": "observed",
+  "events": [
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":0},"allowed":false},
+    {"event":{"kind":"login_response","partition":"p","user":"alice","ts":1,"success":true},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"bob","ts":2},"allowed":false},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":3},"allowed":false},
+    {"event":{"kind":"login_response","partition":"p","user":"alice","ts":4,"success":true},"allowed":true},
+    {"event":{"kind":"heartbeat","ts":5},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":6},"allowed":false},
+    {"event":{"kind":"login_response","partition":"p","user":"alice","ts":7,"success":true},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":3607},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":3608},"allowed":false},
+    {"event":{"kind":"login_response","partition":"p","user":"alice","ts":4000,"success":false},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":4001},"allowed":false},
+    {"event":{"kind":"login_response","partition":"p","user":"alice","ts":5000,"success":true},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","ts":8601},"allowed":false}
+  ],
+  "final_state": {"previous":{"kind":"access_request","partition":"p","user":"alice","ts":8601}}
+}

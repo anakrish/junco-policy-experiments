@@ -1,0 +1,14 @@
+{
+  "description": "Refreshing an expired complete grant tuple on the same event must put the new entry without also deleting it. The refreshed grant remains usable through its inclusive age-3600 boundary.",
+  "policy": "unrevoked_grant.rego",
+  "history_mode": "accepted",
+  "events": [
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","resource":"a","ts":0,"success":true},"allowed":true},
+    {"event":{"kind":"grant_response","partition":"p","user":"alice","resource":"a","ts":3601,"success":true},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":3601},"allowed":true},
+    {"event":{"kind":"access_request","partition":"p","user":"alice","resource":"a","ts":7201},"allowed":true}
+  ],
+  "final_state_entries": [
+    [["p","alice","a"], {"partition":"p","user":"alice","resource":"a","ts":3601}]
+  ]
+}
