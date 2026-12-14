@@ -1,5 +1,9 @@
 # [junco-policy](https://github.com/junco-org/junco-policy) experiments
 
+## Predictability under event order
+
+[Results and reproduction](vanilla-rego/compare/PREDICTABILITY.md).
+
 ## Vanilla Rego temporal policies
 
 [`vanilla-rego/`](vanilla-rego/) uses a retained Regorus RVM instance and a

@@ -25,3 +25,5 @@ rustc-ice-*.txt
 
 # Local clone
 /junco-policy/
+# Pinned benchmark source checkouts (vanilla-rego/compare/fetch_deps.sh)
+/vanilla-rego/compare/.deps/

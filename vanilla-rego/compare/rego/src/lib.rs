@@ -1,7 +1,17 @@
+use std::time::Duration;
+
 use anyhow::{ensure, Result};
 use regorus::Value;
 use vanilla_rego::{EvaluationLimits, HistoryMode, Runner};
 use vanilla_rego_compare::{Adapter, Event, Operation, Policy, Step};
+
+// Benchmark-only: the 5 ms default can trip on load stalls and abort a run.
+fn limits() -> EvaluationLimits {
+    EvaluationLimits {
+        wall_time: Duration::from_millis(50),
+        ..EvaluationLimits::default()
+    }
+}
 
 pub struct Rego {
     policy: Policy,
@@ -23,6 +33,20 @@ impl Rego {
         }
         Ok(value)
     }
+
+    fn apply_value(&mut self, op: Operation, event: Value) -> Result<bool> {
+        let outcome = self.runner.evaluate(event)?;
+        if op == Operation::Observe {
+            ensure!(outcome.allowed(), "observation unexpectedly denied");
+        }
+        if op == Operation::Query {
+            ensure!(
+                outcome.put_count == 0 && outcome.delete_count == 0,
+                "a query must not mutate temporal state"
+            );
+        }
+        Ok(outcome.allowed())
+    }
 }
 
 impl Adapter for Rego {
@@ -30,9 +54,9 @@ impl Adapter for Rego {
 
     fn configuration() -> serde_json::Value {
         serde_json::json!({
-            "allocator": "regorus-mimalloc",
+            "allocator": "regorus-mimalloc (allocation tracking for memory limits)",
             "state_keys": "native-rego",
-            "evaluation_limits": EvaluationLimits::default(),
+            "evaluation_limits": limits(),
         })
     }
 
@@ -47,7 +71,7 @@ impl Adapter for Rego {
         };
         Ok(Self {
             policy,
-            runner: Runner::compile(source, HistoryMode::Accepted)?,
+            runner: Runner::compile_with_limits(source, HistoryMode::Accepted, limits())?,
         })
     }
 
@@ -58,14 +82,11 @@ impl Adapter for Rego {
 
     fn apply(&mut self, step: &Step) -> Result<bool> {
         let value = self.value(step.event)?;
-        if step.op == Operation::Query {
-            return self.query(&value);
-        }
-        let outcome = self.runner.evaluate(value)?;
-        if step.op == Operation::Observe {
-            ensure!(outcome.allowed(), "observation unexpectedly denied");
-        }
-        Ok(outcome.allowed())
+        self.apply_value(step.op, value)
+    }
+
+    fn apply_prepared(&mut self, op: Operation, event: &Value) -> Result<bool> {
+        self.apply_value(op, event.clone())
     }
 
     fn prepare(&self, event: Event) -> Result<Value> {
@@ -73,11 +94,6 @@ impl Adapter for Rego {
     }
 
     fn query(&mut self, event: &Value) -> Result<bool> {
-        let outcome = self.runner.evaluate(event.clone())?;
-        ensure!(
-            outcome.put_count == 0 && outcome.delete_count == 0,
-            "a query must not mutate temporal state"
-        );
-        Ok(outcome.allowed())
+        self.apply_value(Operation::Query, event.clone())
     }
 }

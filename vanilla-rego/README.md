@@ -157,6 +157,11 @@ Criterion uses **30 samples, 500 ms warmup, and 2 s target measurement** per cas
 Both engines consume the same verified traces. Results:
 `compare/target/comparison.json`. [Methodology and provenance](compare/README.md).
 
+Single-thread multi-user load test:
+[matched playback sweep](compare/README.md#multi-user-playback-capacity). It
+measures offered/achieved judgments, queueing latency, errors and memory under
+an assumed workload, not the external Junco stress-test script.
+
 ### RVM resource limits
 
 RVM uses tracking mimalloc with **64 KiB additional live allocation,

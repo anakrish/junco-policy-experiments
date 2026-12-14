@@ -1,6 +1,7 @@
 //! Shared workloads and paired adapters for Junco and retained Regorus RVM.
 
 pub mod bench;
+pub mod playback;
 mod workloads;
 
 use std::path::Path;
@@ -8,7 +9,7 @@ use std::path::Path;
 use anyhow::{ensure, Context, Result};
 use serde::{Deserialize, Serialize};
 
-pub const JUNCO_REV: &str = "726f1c7ed62ace3c3cf062807bb253d93d7dc05e";
+pub const JUNCO_REV: &str = "ec25661c235d6237586aac408101c04dc17d7157";
 pub const REGORUS_REV: &str = "159f9143dde28a3856dd18f12765a0c75e06d355";
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -178,6 +179,7 @@ pub trait Adapter: Sized {
     fn new(policy: Policy) -> Result<Self>;
     fn reset(&mut self) -> Result<()>;
     fn apply(&mut self, step: &Step) -> Result<bool>;
+    fn apply_prepared(&mut self, op: Operation, event: &Self::Prepared) -> Result<bool>;
     fn prepare(&self, event: Event) -> Result<Self::Prepared>;
     fn query(&mut self, event: &Self::Prepared) -> Result<bool>;
 }
@@ -201,6 +203,7 @@ pub fn replay<A: Adapter>(adapter: &mut A, case: &Case) -> Result<()> {
 struct Reference {
     policy: Policy,
     history: Vec<Event>,
+    resource_history: std::collections::BTreeMap<i64, Vec<Event>>,
 }
 
 impl Reference {
@@ -208,6 +211,7 @@ impl Reference {
         Self {
             policy,
             history: Vec::new(),
+            resource_history: std::collections::BTreeMap::new(),
         }
     }
 
@@ -225,15 +229,17 @@ impl Reference {
                 if event.action != Action::Release {
                     return true;
                 }
-                self.history
-                    .iter()
-                    .rposition(|old| old.action == Action::Edit && old.resource == event.resource)
-                    .is_some_and(|edit| {
-                        self.history[edit + 1..].iter().any(|old| {
-                            old.action == Action::Remove
-                                && old.resource == event.resource
-                                && old.actor != event.actor
-                        })
+                self.resource_history
+                    .get(&event.resource)
+                    .is_some_and(|history| {
+                        history
+                            .iter()
+                            .rposition(|old| old.action == Action::Edit)
+                            .is_some_and(|edit| {
+                                history[edit + 1..].iter().any(|old| {
+                                    old.action == Action::Remove && old.actor != event.actor
+                                })
+                            })
                     })
             }
             Policy::Taint => {
@@ -255,7 +261,14 @@ impl Reference {
     fn apply(&mut self, op: Operation, event: Event) -> bool {
         let allowed = op == Operation::Observe || self.permits(event);
         if op == Operation::Observe || (op == Operation::Commit && allowed) {
-            self.history.push(event);
+            if self.policy == Policy::ReleaseApproval {
+                self.resource_history
+                    .entry(event.resource)
+                    .or_default()
+                    .push(event);
+            } else {
+                self.history.push(event);
+            }
         }
         allowed
     }
@@ -306,5 +319,48 @@ mod tests {
         let mut case = workloads::preflight().remove(0);
         case.steps.last_mut().unwrap().allowed = false;
         assert!(case.validate().is_err());
+    }
+
+    #[test]
+    fn resource_indexed_history_matches_unindexed_approval_oracle() {
+        let mut reference = Reference::new(Policy::ReleaseApproval);
+        let mut history: Vec<Event> = Vec::new();
+        let mut random = 17_u64;
+        for _ in 0..10_000 {
+            random = random.wrapping_mul(6364136223846793005).wrapping_add(1);
+            let action = [Action::Edit, Action::Remove, Action::Release, Action::Read]
+                [(random >> 32) as usize % 4];
+            let event = Event::new(
+                ((random >> 40) % 4) as i64,
+                action,
+                ((random >> 48) % 16) as i64 - 8,
+            );
+            let op = [Operation::Commit, Operation::Observe, Operation::Query]
+                [(random >> 56) as usize % 3];
+            let expected = op == Operation::Observe
+                || action != Action::Release
+                || history
+                    .iter()
+                    .rposition(|old| old.action == Action::Edit && old.resource == event.resource)
+                    .is_some_and(|edit| {
+                        history[edit + 1..].iter().any(|old| {
+                            old.action == Action::Remove
+                                && old.resource == event.resource
+                                && old.actor != event.actor
+                        })
+                    });
+            assert_eq!(reference.apply(op, event), expected, "{op:?} {event:?}");
+            if op == Operation::Observe || (op == Operation::Commit && expected) {
+                history.push(event);
+            }
+        }
+        assert_eq!(
+            reference
+                .resource_history
+                .values()
+                .map(Vec::len)
+                .sum::<usize>(),
+            history.len()
+        );
     }
 }

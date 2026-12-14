@@ -1,0 +1,20 @@
+[package]
+name = "vanilla-compare-dogwood"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98.1"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+dogwood-language = { git = "https://github.com/dogwood-policy/dogwood", rev = "929f49e7305534ac61ef06cf8e47269c596dc851", version = "1.1" }
+dogwood-local-engine = { path = "../.deps/dogwood-263d9f1fedaa/dogwood-local-engine/dogwood-local-engine" }
+vanilla-rego-compare = { path = ".." }
+mimalloc = { package = "regorus-mimalloc", git = "https://github.com/microsoft/regorus", rev = "159f9143dde28a3856dd18f12765a0c75e06d355" }
+
+[profile.release]
+debug = false
